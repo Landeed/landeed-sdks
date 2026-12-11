@@ -8,6 +8,8 @@ name: Release
 # Each publish job skips a version its registry already has, so after a failure "Re-run failed
 # jobs" finishes the release; the tags are pushed only once every registry has it.
 # A pre-release (VERSION contains "-") is published so that default installs skip it.
+# Nothing runs until the repository variable RELEASES_ENABLED is "true": set it once every
+# registry's publisher and secrets are in place.
 
 on:
   push:
@@ -20,6 +22,7 @@ permissions:
 
 jobs:
   check:
+    if: vars.RELEASES_ENABLED == 'true'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}

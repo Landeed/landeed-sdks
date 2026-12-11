@@ -2,7 +2,8 @@ name: Regenerate from the live schema
 
 # Every day, fetch the developer API's schema from production. When it changed, bump VERSION by
 # what changed (scripts/schema_bump.py), regenerate every SDK and open one "Release <version>"
-# PR. Merging it releases every SDK at that version (release.yml).
+# PR. Merging it releases every SDK at that version (release.yml). Like release.yml, it runs only
+# once the repository variable RELEASES_ENABLED is "true".
 
 on:
   schedule:
@@ -19,6 +20,7 @@ env:
 
 jobs:
   regenerate:
+    if: vars.RELEASES_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
