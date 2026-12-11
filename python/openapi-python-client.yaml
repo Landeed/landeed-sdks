@@ -1,0 +1,6 @@
+package_name_override: landeed
+project_name_override: landeed
+literal_enums: true
+post_hooks:
+  - "ruff check . --fix-only --quiet"
+  - "ruff format . --quiet"

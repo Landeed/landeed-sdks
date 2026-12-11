@@ -1,0 +1,6 @@
+# PHP installs at the root, where Packagist reads composer.json
+/vendor/
+/composer.lock
+.DS_Store
+__pycache__/
+.pytest_cache/

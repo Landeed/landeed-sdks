@@ -1,0 +1,10 @@
+.venv/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

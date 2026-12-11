@@ -1,0 +1,78 @@
+{
+  "name": "@landeed/sdk",
+  "version": "1.0.0-alpha.1",
+  "description": "TypeScript client for the Landeed Developer API: Indian land records, encumbrance certificates and property documents.",
+  "keywords": [
+    "landeed",
+    "land records",
+    "india",
+    "encumbrance certificate",
+    "property",
+    "api",
+    "sdk"
+  ],
+  "homepage": "https://landeed.com",
+  "bugs": {
+    "url": "https://github.com/Landeed/landeed-sdks/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Landeed/landeed-sdks.git",
+    "directory": "typescript"
+  },
+  "license": "MIT",
+  "author": "Landeed",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./client": {
+      "import": {
+        "types": "./dist/esm/client/index.d.ts",
+        "default": "./dist/esm/client/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/client/index.d.ts",
+        "default": "./dist/cjs/client/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "client": [
+        "./dist/cjs/client/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "scripts/generate.sh",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"fs.writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'}))\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

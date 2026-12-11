@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+*.user
+*.nupkg
+*.snupkg
+__pycache__/
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

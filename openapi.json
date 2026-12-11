@@ -1,0 +1,5112 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Landeed Developer API",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "https://api.landeed.com/developer"
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "tags": [
+          "catalogue"
+        ],
+        "summary": "List Products",
+        "operationId": "list_products",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Products"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{code}": {
+      "get": {
+        "tags": [
+          "catalogue"
+        ],
+        "summary": "Get Product",
+        "operationId": "get_product",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricedProduct"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/address-lists": {
+      "get": {
+        "tags": [
+          "catalogue"
+        ],
+        "summary": "List Address Lists",
+        "operationId": "list_address_lists",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressLists"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pricing": {
+      "get": {
+        "tags": [
+          "catalogue"
+        ],
+        "summary": "Get Pricing",
+        "operationId": "get_pricing",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pricing"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/addresses": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Find Address",
+        "operationId": "find_address",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressMatch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/options": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "List Options",
+        "operationId": "list_options",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product"
+            }
+          },
+          {
+            "name": "list",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "List"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "address_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Address Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Options"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resolve": {
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Post Resolve",
+        "operationId": "post_resolve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Resolved"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NeedsChoice"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Incomplete"
+                    }
+                  ],
+                  "title": "Response Post Resolve",
+                  "discriminator": {
+                    "propertyName": "outcome",
+                    "mapping": {
+                      "resolved": "#/components/schemas/Resolved",
+                      "needs_choice": "#/components/schemas/NeedsChoice",
+                      "incomplete": "#/components/schemas/Incomplete"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ]
+      }
+    },
+    "/document-requests": {
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Create Document Request",
+        "operationId": "create_document_request",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "prefer",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Prefer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentRequestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentRequest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "List Document Requests",
+        "operationId": "list_document_requests",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentRequests"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/document-requests/{search_log_uuid}": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Document Request",
+        "operationId": "get_document_request",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search_log_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Search Log Uuid"
+            }
+          },
+          {
+            "name": "prefer",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Prefer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentRequest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wallet": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Wallet",
+        "operationId": "get_wallet",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ]
+      }
+    },
+    "/usage": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Usage",
+        "operationId": "get_usage",
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/key": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Key",
+        "operationId": "get_key",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyOwner"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperApiKey": []
+          }
+        ]
+      }
+    },
+    "/auth/code": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Send Login Code",
+        "operationId": "send_login_code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSent"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Verify Login Code",
+        "operationId": "verify_login_code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyLoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/auth/sign-out": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Sign Out",
+        "operationId": "sign_out",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Account",
+        "operationId": "get_account",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountState"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account/resolve": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Resolve Signed In",
+        "operationId": "resolve_signed_in",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Resolved"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NeedsChoice"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Incomplete"
+                    }
+                  ],
+                  "title": "Response Resolve Signed In",
+                  "discriminator": {
+                    "propertyName": "outcome",
+                    "mapping": {
+                      "resolved": "#/components/schemas/Resolved",
+                      "needs_choice": "#/components/schemas/NeedsChoice",
+                      "incomplete": "#/components/schemas/Incomplete"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account/signup": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Signup",
+        "operationId": "signup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedUp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account/keys": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Add Key",
+        "operationId": "add_key",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewKey"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account/keys/{key_id}/revoke": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Revoke Key",
+        "operationId": "revoke_key",
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Key Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Keys"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/wallet/top-ups": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Start Top Up",
+        "operationId": "start_top_up",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopUpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWalletPaymentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ]
+      }
+    },
+    "/account/wallet/top-ups/{top_up_id}": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Top Up",
+        "operationId": "get_top_up",
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "top_up_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Top Up Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopUp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/usage": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Account Usage",
+        "operationId": "get_account_usage",
+        "security": [
+          {
+            "DeveloperSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountUsage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "caps": {
+            "$ref": "#/components/schemas/Caps"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "name",
+          "company",
+          "email",
+          "caps",
+          "created_at"
+        ],
+        "title": "Account"
+      },
+      "AccountState": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "account": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/Key"
+            },
+            "type": "array",
+            "title": "Keys"
+          },
+          "wallet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Wallet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "form": {
+            "$ref": "#/components/schemas/FormOptions"
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/Pricing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "account",
+          "keys",
+          "wallet",
+          "form",
+          "pricing"
+        ],
+        "title": "AccountState"
+      },
+      "AccountUsage": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "by_day": {
+            "items": {
+              "$ref": "#/components/schemas/UsageDay"
+            },
+            "type": "array",
+            "title": "By Day"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "outcomes": {
+            "$ref": "#/components/schemas/Outcomes"
+          },
+          "by_product": {
+            "items": {
+              "$ref": "#/components/schemas/ProductUsage"
+            },
+            "type": "array",
+            "title": "By Product"
+          },
+          "document_requests": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentRequest"
+            },
+            "type": "array",
+            "title": "Document Requests"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days",
+          "by_day",
+          "totals",
+          "outcomes",
+          "by_product",
+          "document_requests"
+        ],
+        "title": "AccountUsage"
+      },
+      "AddressCandidate": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "address_id": {
+            "type": "integer",
+            "title": "Address Id"
+          },
+          "resend_with": {
+            "$ref": "#/components/schemas/ResendHints"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "address_id",
+          "resend_with"
+        ],
+        "title": "AddressCandidate"
+      },
+      "AddressHint": {
+        "properties": {
+          "address_id": {
+            "type": "integer",
+            "title": "Address Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "address_id"
+        ],
+        "title": "AddressHint"
+      },
+      "AddressList": {
+        "properties": {
+          "list": {
+            "type": "string",
+            "title": "List"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "levels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Levels"
+          },
+          "products": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Products"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "list",
+          "state",
+          "level",
+          "levels",
+          "products"
+        ],
+        "title": "AddressList"
+      },
+      "AddressLists": {
+        "properties": {
+          "address_lists": {
+            "items": {
+              "$ref": "#/components/schemas/AddressList"
+            },
+            "type": "array",
+            "title": "Address Lists"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "address_lists"
+        ],
+        "title": "AddressLists"
+      },
+      "AddressMatch": {
+        "properties": {
+          "match": {
+            "type": "string",
+            "enum": [
+              "unique",
+              "several",
+              "similar",
+              "none"
+            ],
+            "title": "Match"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoundAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/FoundAddress"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "match",
+          "address",
+          "candidates",
+          "message"
+        ],
+        "title": "AddressMatch"
+      },
+      "Caps": {
+        "properties": {
+          "pulls_per_hour": {
+            "type": "integer",
+            "title": "Pulls Per Hour"
+          },
+          "pulls_per_day": {
+            "type": "integer",
+            "title": "Pulls Per Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pulls_per_hour",
+          "pulls_per_day"
+        ],
+        "title": "Caps"
+      },
+      "Charge": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "document",
+              "resolve",
+              "top_up",
+              "starting_credit"
+            ],
+            "title": "Kind"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "refunded"
+            ],
+            "title": "Status"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "amount",
+          "status",
+          "reference",
+          "product",
+          "at"
+        ],
+        "title": "Charge"
+      },
+      "CodeSent": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "token",
+          "message"
+        ],
+        "title": "CodeSent"
+      },
+      "CreateWalletPaymentRazorpayOrder": {
+        "properties": {
+          "razorpay_order_fields": {
+            "$ref": "#/components/schemas/RazorpayOrderFields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "razorpay_order_fields"
+        ],
+        "title": "CreateWalletPaymentRazorpayOrder"
+      },
+      "CreateWalletPaymentResponse": {
+        "properties": {
+          "wallet_payment": {
+            "$ref": "#/components/schemas/WalletPaymentFields"
+          },
+          "razorpay_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CreateWalletPaymentRazorpayOrder"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "wallet_payment",
+          "razorpay_order"
+        ],
+        "title": "CreateWalletPaymentResponse"
+      },
+      "Document": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileLink"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "Document"
+      },
+      "DocumentRequest": {
+        "properties": {
+          "search_log_uuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Log Uuid"
+          },
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "address_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Id"
+          },
+          "fields": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "resolution_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "processing",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Failure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "document": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Document"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billing": {
+            "$ref": "#/components/schemas/RequestBilling"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "settled_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settled At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "search_log_uuid",
+          "product",
+          "address_id",
+          "fields",
+          "resolution_id",
+          "status",
+          "outcome",
+          "failure",
+          "document",
+          "billing",
+          "created_at",
+          "settled_at"
+        ],
+        "title": "DocumentRequest"
+      },
+      "DocumentRequestRequest": {
+        "properties": {
+          "product": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Product"
+          },
+          "address_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Id"
+          },
+          "fields": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "integer",
+                  "maximum": 9.223372036854776e+18,
+                  "minimum": -9.223372036854776e+18
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "propertyNames": {
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 30,
+            "title": "Fields"
+          },
+          "resolution_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Id"
+          },
+          "max_amount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Amount"
+          },
+          "search_log_uuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Log Uuid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "product"
+        ],
+        "title": "DocumentRequestRequest"
+      },
+      "DocumentRequests": {
+        "properties": {
+          "document_requests": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentRequest"
+            },
+            "type": "array",
+            "title": "Document Requests"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_requests"
+        ],
+        "title": "DocumentRequests"
+      },
+      "Failure": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Failure"
+      },
+      "FieldCandidate": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "ready_request": {
+            "$ref": "#/components/schemas/ReadyRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "value",
+          "ready_request"
+        ],
+        "title": "FieldCandidate"
+      },
+      "FileLink": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "title": "Expires In Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "url",
+          "name",
+          "expires_in_seconds"
+        ],
+        "title": "FileLink"
+      },
+      "FormOptions": {
+        "properties": {
+          "use_cases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Use Cases"
+          },
+          "shown_to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shown To"
+          },
+          "volumes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Volumes"
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "use_cases",
+          "shown_to",
+          "volumes",
+          "terms"
+        ],
+        "title": "FormOptions"
+      },
+      "FoundAddress": {
+        "properties": {
+          "address_id": {
+            "type": "integer",
+            "title": "Address Id"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          },
+          "list": {
+            "type": "string",
+            "title": "List"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "address_id",
+          "display",
+          "list",
+          "level"
+        ],
+        "title": "FoundAddress"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Identified": {
+        "properties": {
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "identifiers": {
+            "items": {
+              "$ref": "#/components/schemas/Identifier"
+            },
+            "type": "array",
+            "title": "Identifiers"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/NamedPlace"
+            },
+            "type": "array",
+            "title": "Places"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoundAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "identifiers",
+          "places",
+          "product",
+          "address"
+        ],
+        "title": "Identified"
+      },
+      "Identifier": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "from": {
+            "type": "string",
+            "title": "From"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "value",
+          "year",
+          "from"
+        ],
+        "title": "Identifier"
+      },
+      "Incomplete": {
+        "properties": {
+          "resolution_id": {
+            "type": "string",
+            "title": "Resolution Id"
+          },
+          "reader": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reader"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResolveBilling"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "const": "incomplete",
+            "title": "Outcome"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "identified": {
+            "$ref": "#/components/schemas/Identified"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/Missing"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "you_can_pull_now": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "You Can Pull Now"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resolution_id",
+          "reader",
+          "billing",
+          "outcome",
+          "message",
+          "identified",
+          "missing",
+          "you_can_pull_now"
+        ],
+        "title": "Incomplete"
+      },
+      "Key": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "prefix": {
+            "type": "string",
+            "title": "Prefix"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "prefix",
+          "label",
+          "created_at",
+          "revoked_at",
+          "expires_at"
+        ],
+        "title": "Key"
+      },
+      "KeyOwner": {
+        "properties": {
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "developer": {
+            "$ref": "#/components/schemas/Account"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key_prefix",
+          "label",
+          "created_at",
+          "developer"
+        ],
+        "title": "KeyOwner"
+      },
+      "Keys": {
+        "properties": {
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/Key"
+            },
+            "type": "array",
+            "title": "Keys"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "title": "Keys"
+      },
+      "LoginCodeRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "LoginCodeRequest"
+      },
+      "Matched": {
+        "properties": {
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "how": {
+            "type": "string",
+            "title": "How"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "level",
+          "how"
+        ],
+        "title": "Matched"
+      },
+      "Missing": {
+        "properties": {
+          "what": {
+            "type": "string",
+            "enum": [
+              "state",
+              "document",
+              "identifier",
+              "address",
+              "field"
+            ],
+            "title": "What"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "for": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "For"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "what",
+          "kind",
+          "level",
+          "field",
+          "for"
+        ],
+        "title": "Missing"
+      },
+      "NamedPlace": {
+        "properties": {
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level",
+          "name"
+        ],
+        "title": "NamedPlace"
+      },
+      "NeedsChoice": {
+        "properties": {
+          "resolution_id": {
+            "type": "string",
+            "title": "Resolution Id"
+          },
+          "reader": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reader"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResolveBilling"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "const": "needs_choice",
+            "title": "Outcome"
+          },
+          "about": {
+            "type": "string",
+            "title": "About"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "candidates": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StateCandidate"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AddressCandidate"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FieldCandidate"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Candidates"
+          },
+          "identified": {
+            "$ref": "#/components/schemas/Identified"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resolution_id",
+          "reader",
+          "billing",
+          "outcome",
+          "about",
+          "message",
+          "candidates",
+          "identified"
+        ],
+        "title": "NeedsChoice"
+      },
+      "NewKey": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "key_prefix"
+        ],
+        "title": "NewKey"
+      },
+      "NewKeyRequest": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Label",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NewKeyRequest"
+      },
+      "Option": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "Option"
+      },
+      "Options": {
+        "properties": {
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "options"
+        ],
+        "title": "Options"
+      },
+      "Outcomes": {
+        "properties": {
+          "processing": {
+            "type": "integer",
+            "title": "Processing"
+          },
+          "timed_out": {
+            "type": "integer",
+            "title": "Timed Out"
+          },
+          "not_started": {
+            "type": "integer",
+            "title": "Not Started"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "no_record": {
+            "type": "integer",
+            "title": "No Record"
+          },
+          "no_file": {
+            "type": "integer",
+            "title": "No File"
+          },
+          "invalid_input": {
+            "type": "integer",
+            "title": "Invalid Input"
+          },
+          "handed_off": {
+            "type": "integer",
+            "title": "Handed Off"
+          },
+          "source_unavailable": {
+            "type": "integer",
+            "title": "Source Unavailable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "processing",
+          "timed_out",
+          "not_started",
+          "found",
+          "no_record",
+          "no_file",
+          "invalid_input",
+          "handed_off",
+          "source_unavailable"
+        ],
+        "title": "Outcomes"
+      },
+      "PlanCategory": {
+        "type": "string",
+        "enum": [
+          "PLAN_CATEGORY_UNKNOWN",
+          "UNLIMITED_ACCESS",
+          "LEGAL_OPINION",
+          "GENERAL_SEARCH",
+          "LIMITED_ACCESS",
+          "CERTIFIED_COPY",
+          "PROPERTY_REGISTRATION",
+          "WALLET_RECHARGE",
+          "APPLICATION"
+        ]
+      },
+      "Price": {
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "currency": {
+            "type": "string",
+            "const": "INR",
+            "title": "Currency"
+          },
+          "charged": {
+            "type": "string",
+            "title": "Charged"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amount",
+          "unit",
+          "currency",
+          "charged"
+        ],
+        "title": "Price"
+      },
+      "PricedProduct": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "document": {
+            "type": "string",
+            "title": "Document"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ProductInput"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "one_of": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Of"
+          },
+          "lists": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "expected_minutes": {
+            "type": "integer",
+            "title": "Expected Minutes"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Next Steps"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "state",
+          "document",
+          "aliases",
+          "description",
+          "status",
+          "address",
+          "fields",
+          "one_of",
+          "lists",
+          "expected_minutes",
+          "next_steps",
+          "price"
+        ],
+        "title": "PricedProduct"
+      },
+      "Pricing": {
+        "properties": {
+          "document": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "resolve": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "not_charged": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Not Charged"
+          },
+          "starting_credit": {
+            "$ref": "#/components/schemas/StartingCreditOffer"
+          },
+          "credited_accounts_per_company": {
+            "type": "integer",
+            "title": "Credited Accounts Per Company"
+          },
+          "caps": {
+            "$ref": "#/components/schemas/Caps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document",
+          "resolve",
+          "not_charged",
+          "starting_credit",
+          "credited_accounts_per_company",
+          "caps"
+        ],
+        "title": "Pricing"
+      },
+      "Product": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "document": {
+            "type": "string",
+            "title": "Document"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ProductInput"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "one_of": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Of"
+          },
+          "lists": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "expected_minutes": {
+            "type": "integer",
+            "title": "Expected Minutes"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Next Steps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "state",
+          "document",
+          "aliases",
+          "description",
+          "status",
+          "address",
+          "fields",
+          "one_of",
+          "lists",
+          "expected_minutes",
+          "next_steps"
+        ],
+        "title": "Product"
+      },
+      "ProductAddress": {
+        "properties": {
+          "list": {
+            "type": "string",
+            "title": "List"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "levels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Levels"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "list",
+          "level",
+          "levels"
+        ],
+        "title": "ProductAddress"
+      },
+      "ProductInput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "from_list": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From List"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "required",
+          "type",
+          "from_list"
+        ],
+        "title": "ProductInput"
+      },
+      "ProductUsage": {
+        "properties": {
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "requests": {
+            "type": "integer",
+            "title": "Requests"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "spent": {
+            "type": "integer",
+            "title": "Spent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "product",
+          "requests",
+          "documents",
+          "spent"
+        ],
+        "title": "ProductUsage"
+      },
+      "Products": {
+        "properties": {
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            },
+            "type": "array",
+            "title": "Products"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "products"
+        ],
+        "title": "Products"
+      },
+      "RazorpayOrderFields": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RazorpayOrderStatus"
+          },
+          "created_at": {
+            "type": "integer",
+            "title": "Created At"
+          },
+          "created_at_datetime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At Datetime"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "free_trial": {
+            "type": "boolean",
+            "title": "Free Trial"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "plan_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Id"
+          },
+          "remaining_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Credits"
+          },
+          "search_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SearchType"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Types"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "expires_at_datetime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At Datetime"
+          },
+          "plan_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Credits"
+          },
+          "refunded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refunded At"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "gs_plan_uuid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gs Plan Uuid"
+          },
+          "seconds_remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds Remaining"
+          },
+          "use_credit_cost": {
+            "type": "boolean",
+            "title": "Use Credit Cost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id",
+          "amount",
+          "status",
+          "created_at",
+          "created_at_datetime",
+          "user_id",
+          "free_trial",
+          "category",
+          "duration",
+          "plan_id",
+          "remaining_credits",
+          "search_types",
+          "quantity",
+          "expires_at",
+          "expires_at_datetime",
+          "plan_credits",
+          "refunded_at",
+          "context",
+          "gs_plan_uuid",
+          "seconds_remaining",
+          "use_credit_cost"
+        ],
+        "title": "RazorpayOrderFields"
+      },
+      "RazorpayOrderStatus": {
+        "type": "string",
+        "enum": [
+          "created",
+          "attempted",
+          "paid"
+        ],
+        "title": "RazorpayOrderStatus"
+      },
+      "Reader": {
+        "properties": {
+          "used": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "rules, then model"
+            ],
+            "title": "Used"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "changed_answer": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "used",
+          "model",
+          "changed_answer"
+        ],
+        "title": "Reader"
+      },
+      "ReadyRequest": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "const": "POST",
+            "title": "Method"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "body": {
+            "$ref": "#/components/schemas/ReadyRequestBody"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "path",
+          "body"
+        ],
+        "title": "ReadyRequest"
+      },
+      "ReadyRequestBody": {
+        "properties": {
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "address_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Id"
+          },
+          "fields": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "resolution_id": {
+            "type": "string",
+            "title": "Resolution Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "product",
+          "address_id",
+          "fields",
+          "resolution_id"
+        ],
+        "title": "ReadyRequestBody"
+      },
+      "RequestBilling": {
+        "properties": {
+          "charged": {
+            "type": "integer",
+            "title": "Charged"
+          },
+          "price": {
+            "type": "integer",
+            "title": "Price"
+          },
+          "currency": {
+            "type": "string",
+            "const": "INR",
+            "title": "Currency"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "charged",
+          "price",
+          "currency",
+          "unit"
+        ],
+        "title": "RequestBilling"
+      },
+      "RequestCounts": {
+        "properties": {
+          "this_hour": {
+            "type": "integer",
+            "title": "This Hour"
+          },
+          "today": {
+            "type": "integer",
+            "title": "Today"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "this_hour",
+          "today"
+        ],
+        "title": "RequestCounts"
+      },
+      "ResendHints": {
+        "properties": {
+          "hints": {
+            "$ref": "#/components/schemas/AddressHint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hints"
+        ],
+        "title": "ResendHints"
+      },
+      "ResendState": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "ResendState"
+      },
+      "ResolveBilling": {
+        "properties": {
+          "charged": {
+            "type": "integer",
+            "title": "Charged"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "wallet_balance": {
+            "type": "integer",
+            "title": "Wallet Balance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "charged",
+          "unit",
+          "wallet_balance"
+        ],
+        "title": "ResolveBilling"
+      },
+      "ResolveHints": {
+        "properties": {
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "village": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village"
+          },
+          "subdistrict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subdistrict"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "sro": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sro"
+          },
+          "address_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Id"
+          },
+          "survey": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Survey"
+          },
+          "khata": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Khata"
+          },
+          "khasra": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Khasra"
+          },
+          "cts": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cts"
+          },
+          "door": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Door"
+          },
+          "plot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plot"
+          },
+          "patta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patta"
+          },
+          "mutation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mutation"
+          },
+          "khewat": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Khewat"
+          },
+          "khatian": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Khatian"
+          },
+          "dag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dag"
+          },
+          "holding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Holding"
+          },
+          "property": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property"
+          },
+          "registration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ResolveHints"
+      },
+      "ResolvePrice": {
+        "properties": {
+          "document": {
+            "type": "integer",
+            "title": "Document"
+          },
+          "resolve": {
+            "type": "integer",
+            "title": "Resolve"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "charged": {
+            "type": "string",
+            "title": "Charged"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document",
+          "resolve",
+          "total",
+          "unit",
+          "charged"
+        ],
+        "title": "ResolvePrice"
+      },
+      "ResolveRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "document": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document"
+          },
+          "hints": {
+            "$ref": "#/components/schemas/ResolveHints",
+            "default": {}
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ResolveRequest"
+      },
+      "Resolved": {
+        "properties": {
+          "resolution_id": {
+            "type": "string",
+            "title": "Resolution Id"
+          },
+          "reader": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reader"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResolveBilling"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "const": "resolved",
+            "title": "Outcome"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ResolvedProduct"
+          },
+          "ready_request": {
+            "$ref": "#/components/schemas/ReadyRequest"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoundAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matched": {
+            "items": {
+              "$ref": "#/components/schemas/Matched"
+            },
+            "type": "array",
+            "title": "Matched"
+          },
+          "price": {
+            "$ref": "#/components/schemas/ResolvePrice"
+          },
+          "expected_minutes": {
+            "type": "integer",
+            "title": "Expected Minutes"
+          },
+          "other_products": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Products"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Next Steps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resolution_id",
+          "reader",
+          "billing",
+          "outcome",
+          "product",
+          "ready_request",
+          "address",
+          "matched",
+          "price",
+          "expected_minutes",
+          "other_products",
+          "next_steps"
+        ],
+        "title": "Resolved"
+      },
+      "ResolvedProduct": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "why"
+        ],
+        "title": "ResolvedProduct"
+      },
+      "SearchType": {
+        "type": "string",
+        "enum": [
+          "SEARCH_TYPE_UNKNOWN",
+          "TELANGANA_PLOT",
+          "TELANGANA_DOOR",
+          "TAMILNADU_PLOT",
+          "UTTAR_PRADESH_RURAL",
+          "UTTAR_PRADESH_FULL_TXN",
+          "TELANGANA_DOC",
+          "MAHARASHTRA_PROPERTY_SEARCH",
+          "TAMILNADU_SEND_EMAIL",
+          "KARNATAKA_SEARCH_EC",
+          "ANDHRA_PRADESH_DOC",
+          "WEST_BENGAL_KHATIAN",
+          "WEST_BENGAL_PLOT",
+          "ANDHRA_PRADESH_SURVEY_NO",
+          "SEARCH_TYPE_AS_BHUNAKSHA_PLOT_DETAILS",
+          "SEARCH_TYPE_CG_CSIDC_INDUSTRIAL_AREAS",
+          "SEARCH_TYPE_CG_IGRS_GUIDELINE_VALUE",
+          "SEARCH_TYPE_CG_BHUIYAN_KHASRA_DETAIL",
+          "SEARCH_TYPE_CG_BHUIYAN_B1_KHATAUNI",
+          "SEARCH_TYPE_CG_BHUIYAN_KHASRA_P2",
+          "SEARCH_TYPE_CG_BHUIYAN_MUTATION_STATUS",
+          "SEARCH_TYPE_CG_BHUIYAN_MUTATION_STATUS_BY_REGISTRATION",
+          "SEARCH_TYPE_CG_BHUIYAN_MUTATION_ORDER",
+          "SEARCH_TYPE_CG_BHUIYAN_OWNER_NAME",
+          "SEARCH_TYPE_CG_BHUIYAN_NAMANTRAN_PANJI",
+          "SEARCH_TYPE_CG_BHUIYAN_SASKIYA_REPORT",
+          "SEARCH_TYPE_CG_BHUIYAN_CROP_COVERAGE",
+          "SEARCH_TYPE_CG_BHUIYAN_MUTATION_DETAILS",
+          "SEARCH_TYPE_CG_BHUIYAN_KHASRA_LOG",
+          "SEARCH_TYPE_CG_BHUNAKSHA_PLOT_MAP",
+          "SEARCH_TYPE_CG_TCP_APPROVED_LAYOUT",
+          "SEARCH_TYPE_JH_JHARBHOOMI_RECORD_OF_RIGHTS",
+          "SEARCH_TYPE_CG_RERA_PROJECT_RECORD",
+          "SEARCH_TYPE_CG_RERA_PROJECTS",
+          "SEARCH_TYPE_CG_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_CG_PROPERTY_TAX_BY_OWNER_NAME",
+          "SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO",
+          "BIHAR_RURAL",
+          "BIHAR_URBAN",
+          "TAMILNADU_PATTA",
+          "TAMILNADU_PATTA_V3",
+          "BIHAR_ADVANCE_SEARCH",
+          "SEARCH_TYPE_BH_BHUNAKSHA_MAP",
+          "ANDHRA_PRADESH_ADANGAL",
+          "KARNATAKA_ROR",
+          "TELANGANA_PATTA",
+          "SEARCH_TYPE_TG_BHUBHARATI_PATTA_V3",
+          "SEARCH_TYPE_TG_BHUBHARATI_ROR_V3",
+          "SEARCH_TYPE_TG_EC_BY_PLOT_V3",
+          "SEARCH_TYPE_TG_EC_BY_DOC_V3",
+          "SEARCH_TYPE_TG_EC_BY_DOOR_V3",
+          "SEARCH_TYPE_TG_HMDA_LAND_INFO_V3",
+          "SEARCH_TYPE_TG_BHUBHARATI_EC_OWNER_NAME_V3",
+          "SEARCH_TYPE_TG_EC_BY_DOC_DUPLICATE_V3",
+          "SEARCH_TYPE_TG_EC_BY_DOOR_DUPLICATE_V3",
+          "SEARCH_TYPE_TG_EC_BY_DOC_NO_V4",
+          "TAMILNADU_FMB",
+          "KARNATAKA_AKARBANDH",
+          "ODISHA_ROR",
+          "ODISHA_FMB",
+          "ODISHA_REVENUE_COURT_CASES_BY_CASE_NUMBER",
+          "SEARCH_TYPE_OD_RERA_PROJECTS",
+          "SEARCH_TYPE_OD_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_OD_IDCO_INDUSTRIAL_ESTATES",
+          "SEARCH_TYPE_OD_BENCHMARK_VALUATION",
+          "SEARCH_TYPE_OD_UNIQUE_PLOT_ID",
+          "SEARCH_TYPE_OD_BHULEKH_VILLAGE_TENANTS",
+          "SEARCH_TYPE_OD_RCCMS_CASE_INDEX",
+          "SEARCH_TYPE_OD_RCCMS_CASE_CENSUS",
+          "SEARCH_TYPE_OD_IGR_FORM3_REPORT",
+          "SEARCH_TYPE_OD_IGR_GENDER_WISE_REGISTRATION",
+          "SEARCH_TYPE_OD_SUJOG_PROPERTY_TAX",
+          "SEARCH_TYPE_OD_SUJOG_PROPERTY_BY_OWNER_NAME",
+          "UTTAR_PRADESH_PLOT_MAP",
+          "MAHARASHTRA_SEVEN_BY_12",
+          "MAHARASHTRA_EIGHT_A",
+          "MAHARASHTRA_FERFAR",
+          "MAHARASHTRA_BHUNAKSHA",
+          "TELANGANA_PLOT_V2",
+          "TELANGANA_TITLE_FLOW",
+          "KARNATAKA_EC_V2",
+          "KARNATAKA_EC_V3",
+          "ANDHRA_PRADESH_FMB",
+          "ANDHRA_PRADESH_LP_MAP",
+          "KARNATAKA_EC_BY_NAME_V2",
+          "TS_DHARANI_EC",
+          "KARNATAKA_SALE_DEED",
+          "TS_DHARANI_MARKET_VALUE",
+          "TS_DHARANI_PROHIBITED",
+          "TERRA",
+          "SEARCH_TYPE_IBBI_ORDER",
+          "SEARCH_TYPE_NCLT_CASES_BY_PARTY_NAME",
+          "SEARCH_TYPE_NCLT_CASE_ORDER",
+          "SEARCH_TYPE_AN_ROR_SURVEY",
+          "ANDHRA_PRADESH_ROR_1B",
+          "AP_PROHIBITED",
+          "AP_LAND_DISPUTES",
+          "SEARCH_TYPE_AP_LAND_DISPUTES_V2",
+          "AP_VILLAGE_ADANGAL",
+          "AP_ROR_1B_PATTADAR_NAME",
+          "AP_VILLAGE_FMB_MAP",
+          "SEARCH_TYPE_AP_EC_DOOR_NUMBER",
+          "SEARCH_TYPE_AP_NON_AGRI_GUIDELINE_VALUE",
+          "SEARCH_TYPE_AP_AGRI_GUIDELINE_VALUE",
+          "SEARCH_TYPE_AP_EC_BY_DOC_V2",
+          "SEARCH_TYPE_AP_EC_BY_SURVEY_V2",
+          "ANDHRA_PRADESH_DOOR_NO_V2",
+          "SEARCH_TYPE_AP_EC_BY_SURVEY_V3",
+          "SEARCH_TYPE_AP_EC_BY_DOOR_V3",
+          "SEARCH_TYPE_AP_EC_BY_DOC_V3",
+          "SEARCH_TYPE_AP_RERA_APPROVED_PROJECTS",
+          "SEARCH_TYPE_AP_RERA_APPROVED_PROJECTS_LIST",
+          "SEARCH_TYPE_AP_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_AP_APIIC_INDUSTRIAL_PARKS",
+          "SEARCH_TYPE_AP_CDMA_PROPERTY_TAX_BY_PTIN",
+          "SEARCH_TYPE_AP_CDMA_PTIN_BY_DOOR_NO",
+          "SEARCH_TYPE_AP_CDMA_PTIN_BY_OWNER_NAME",
+          "SEARCH_TYPE_AP_CDMA_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_AP_CDMA_PROPERTY_TAX_DCB",
+          "SEARCH_TYPE_AP_PROHIBITED_PROPERTY",
+          "SEARCH_TYPE_AP_CPDCL_BILL",
+          "SEARCH_TYPE_AP_EPDCL_BILL",
+          "SEARCH_TYPE_AP_OLD_VILLAGE_MAPS",
+          "SEARCH_TYPE_AP_OLD_FMB_MAPS",
+          "SEARCH_TYPE_AP_RSR_MAPS",
+          "SEARCH_TYPE_AP_SWARNA_PANCHAYAT_PROPERTY_TAX",
+          "DL_PROPERTY_TRANSACTION_BY_NAME",
+          "SEARCH_TYPE_DL_RERA_PROJECTS",
+          "SEARCH_TYPE_DL_RERA_PROJECT_DETAILS",
+          "SEARCH_TYPE_DL_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_DL_DDA_NEW_VILLAGE_MAP",
+          "SEARCH_TYPE_DL_DDA_OLD_VILLAGE_MAP",
+          "SEARCH_TYPE_DL_DORIS_DISPUTE",
+          "SEARCH_TYPE_DL_DORIS_DISPUTE_BY_PROPERTY_ADDRESS",
+          "SEARCH_TYPE_DL_DDA_LOP",
+          "SEARCH_TYPE_DL_GUIDELINE_VALUES",
+          "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_UPIC",
+          "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_ADDRESS",
+          "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_PROPERTY_TYPE",
+          "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_MOBILE",
+          "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_OWNER_NAME",
+          "SEARCH_TYPE_DL_PROPERTY_TRANSACTION_BY_SCRAPED_NAME",
+          "SEARCH_TYPE_DL_NGDRS_DEED_BY_PARTY_NAME",
+          "SEARCH_TYPE_DL_NGDRS_DEED_BY_REGISTRATION_NO",
+          "SEARCH_TYPE_DL_NGDRS_DEED_BY_UPIC",
+          "SEARCH_TYPE_DL_NGDRS_PROPERTY_VALUATION",
+          "SEARCH_TYPE_DL_NGDRS_VALUATION_RATES",
+          "SEARCH_TYPE_DL_DLRC_ROR_BY_KHATA",
+          "SEARCH_TYPE_DL_DLRC_ROR_BY_KHASRA",
+          "SEARCH_TYPE_DL_DLRC_ROR_BY_JAMABANDI",
+          "SEARCH_TYPE_DL_DLRC_ROR_BY_OWNER_NAME",
+          "SEARCH_TYPE_AN_GUIDELINE_VALUES",
+          "SEARCH_TYPE_DN_GUIDELINE_VALUES",
+          "SEARCH_TYPE_MZ_GUIDELINE_VALUES",
+          "SEARCH_TYPE_TR_GUIDELINE_VALUES",
+          "SEARCH_TYPE_GA_GUIDELINE_VALUES",
+          "SEARCH_TYPE_GJ_ANY_ROR_SATBAR",
+          "SEARCH_TYPE_GJ_ANY_ROR_EIGHT_A",
+          "SEARCH_TYPE_GJ_ANY_ROR_FERFAR",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_OWNER",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_OLD_SURVEY",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_FERFAR",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_SATBAR",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_SATBAR_REPORT",
+          "SEARCH_TYPE_GJ_IRCMS_RURAL_COURT_DISPUTES_BY_SURVEY",
+          "SEARCH_TYPE_GJ_IRCMS_RURAL_VIEW_CASE",
+          "SEARCH_TYPE_GJ_IRCMS_URBAN_COURT_DISPUTES_BY_SURVEY",
+          "SEARCH_TYPE_GJ_IRCMS_URBAN_VIEW_CASE",
+          "SEARCH_TYPE_GJ_E_MILKAT_PROPERTY_CARD",
+          "SEARCH_TYPE_GJ_E_MILKAT_PROPERTY_CARD_V4",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_KHATA_NO",
+          "SEARCH_TYPE_GJ_E_MILKAT_SURVEY_BY_OWNER_NAME",
+          "SEARCH_TYPE_GJ_ANY_ROR_RURAL_E_CHAVDI",
+          "SEARCH_TYPE_GJ_ANY_ROR_URBAN_E_CHAVDI",
+          "SEARCH_TYPE_GJ_ANY_ROR_RURAL_SURVEY_INFO_BY_UPIN",
+          "SEARCH_TYPE_GJ_ANY_ROR_FERFAR_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_FERFAR_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_SATBAR_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_SATBAR_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_OLD_SATBAR_REPORT_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_EIGHT_A_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_EIGHT_A_BY_SURVEY_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_OWNER_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_OLD_SURVEY_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_KHATA_BY_KHATA_NO_V3",
+          "SEARCH_TYPE_GJ_ANY_ROR_RURAL_E_CHAVDI_V3",
+          "SEARCH_TYPE_GJ_E_MILKAT_SURVEY_BY_OWNER_V3",
+          "SEARCH_TYPE_GJ_E_MILKAT_SURVEY_BY_OWNER_V4",
+          "SEARCH_TYPE_GJ_ANY_ROR_URBAN_E_CHAVDI_V3",
+          "SEARCH_TYPE_GJ_IRCMS_RURAL_COURT_DISPUTES_V3",
+          "SEARCH_TYPE_GJ_IRCMS_RURAL_VIEW_CASE_V3",
+          "SEARCH_TYPE_GJ_IRCMS_URBAN_COURT_DISPUTES_V3",
+          "SEARCH_TYPE_GJ_IRCMS_URBAN_VIEW_CASE_V3",
+          "SEARCH_TYPE_GJ_RERA_PROJECTS",
+          "SEARCH_TYPE_GJ_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_GJ_VADODARA_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_GJ_GANDHINAGAR_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_GJ_AHMEDABAD_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_GJ_AHMEDABAD_TAX_DUES_CERTIFICATE",
+          "SEARCH_TYPE_GJ_GARVI_JANTRI_RATE",
+          "SEARCH_TYPE_HR_VILLAGE_MAP",
+          "SEARCH_TYPE_HR_NIC_JAMABANDI_KHASRA",
+          "SEARCH_TYPE_HR_NIC_JAMABANDI_OWNER",
+          "SEARCH_TYPE_HR_NIC_JAMABANDI_KHEWAT",
+          "SEARCH_TYPE_HP_LEGACY_DEED",
+          "SEARCH_TYPE_HP_NGDRS_CIRCLE_RATE",
+          "SEARCH_TYPE_HR_RERA_PROJECTS",
+          "SEARCH_TYPE_HR_SURVEY_MAP",
+          "SEARCH_TYPE_HR_PARCEL_ADDRESS_INFO",
+          "SEARCH_TYPE_HR_NIC_JAMABANDI_OWNER_DOC_LIST",
+          "SEARCH_TYPE_HR_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_HR_HSIIDC_INDUSTRIAL_ESTATES",
+          "SEARCH_TYPE_HR_HSVP_PLOT_STATUS",
+          "SEARCH_TYPE_HR_TCP_REGULARISED_COLONY",
+          "SEARCH_TYPE_HR_HSIIDC_LAYOUT_PLAN",
+          "SEARCH_TYPE_HR_DHBVN_CONNECTION_CHARGES",
+          "SEARCH_TYPE_HR_ULB_PROPERTY_TAX_BILL",
+          "SEARCH_TYPE_HR_ULB_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_HR_SVAMITVA_PROPERTY_RECORD",
+          "SEARCH_TYPE_HR_SVAMITVA_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_HR_COLLECTOR_RATE",
+          "SEARCH_TYPE_HR_NIC_JAMABANDI_DEED_MUTATION_STATUS",
+          "SEARCH_TYPE_HR_REVENUE_DEED_MUTATION_STATUS",
+          "SEARCH_TYPE_JH_BHUNAKSHA_PLOT_MAP",
+          "SEARCH_TYPE_JH_BHUNAKSHA_SAME_OWNER_PLOT_MAP",
+          "SEARCH_TYPE_JH_KHATIAN",
+          "SEARCH_TYPE_JH_SUDA_HOLDING_TAX",
+          "SEARCH_TYPE_JH_SUDA_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_JH_MUTATION_STATUS",
+          "SEARCH_TYPE_JH_MUTATION_DETAILS",
+          "SEARCH_TYPE_JH_EREVENUE_COURT_CASE_LIST",
+          "SEARCH_TYPE_JH_EREVENUE_COURT_ORDER_DOCUMENT",
+          "SEARCH_TYPE_JH_EREVENUE_COURT_LANDWISE",
+          "SEARCH_TYPE_JH_EREVENUE_COURT_NAME",
+          "SEARCH_TYPE_JH_RERA_PROJECTS",
+          "SEARCH_TYPE_JH_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_JH_RERA_PROJECT_PROFILE",
+          "SEARCH_TYPE_JH_LAND_BANK_REPORT",
+          "SEARCH_TYPE_JH_MUTATION_CASE",
+          "SEARCH_TYPE_JH_PARISHODHAN_CIRCLE_GRIEVANCE",
+          "KARNATAKA_MUTATION_RECORD_REGULAR",
+          "KARNATAKA_MUTATION_RECORD_CC",
+          "KARNATAKA_BHOOMI_RTC_REGULAR",
+          "KARNATAKA_BHOOMI_RTC_CC",
+          "KARNATAKA_EKHATA",
+          "SEARCH_TYPE_KA_EKHATA_V2",
+          "KARNATAKA_VILLAGE_MAP",
+          "KARNATAKA_SURVEY_MAP",
+          "KA_CANCELLATION_DEED_SEARCH",
+          "KA_CANCELLATION_DEED_EC_SEARCH",
+          "SEARCH_TYPE_KA_RTC_SURVEY_DOCUMENTS",
+          "SEARCH_TYPE_KA_RTC_SURVEY_DOCUMENTS_CC",
+          "SEARCH_TYPE_KA_REVENUE_KHATA_EXTRACT",
+          "SEARCH_TYPE_KA_REVENUE_KHATA_EXTRACT_V2",
+          "MH_OLD_FERFAR",
+          "MH_IGR_SEARCH_REPORT",
+          "MH_PROPERTY_CARD",
+          "MH_PROPERTY_CARD_FERFAR",
+          "SEARCH_TYPE_MH_RERA_PROJECT_LIST",
+          "SEARCH_TYPE_MH_EQJ_CASE_STATUS",
+          "MH_SURVEY_MAP",
+          "SEARCH_TYPE_MH_INDEX_2_TRANSACTIONS",
+          "SEARCH_TYPE_MH_INDEX_2_DETAIL_TRANSACTION",
+          "SEARCH_TYPE_MH_INDEX_2_REPORT",
+          "SEARCH_TYPE_MH_VILLAGE_MAP",
+          "SEARCH_TYPE_MH_OLD_SEVEN_BY_12",
+          "SEARCH_TYPE_MH_OLD_EIGHT_A",
+          "SEARCH_TYPE_MH_OLD_FERFAR2",
+          "SEARCH_TYPE_MH_ERECORDS_OLD_SEVEN_BY_12",
+          "SEARCH_TYPE_MH_ERECORDS_OLD_EIGHT_A",
+          "SEARCH_TYPE_MH_ERECORDS_OLD_FERFAR",
+          "SEARCH_TYPE_MH_DIGITALSATBARA_SEVEN_BY_12",
+          "SEARCH_TYPE_MH_DIGITALSATBARA_EIGHT_A",
+          "SEARCH_TYPE_MH_DIGITALSATBARA_FERFAR",
+          "SEARCH_TYPE_MH_ERECORDS_TP_SCHEME",
+          "SEARCH_TYPE_MH_ERECORDS_ENQUIRY_REGISTER",
+          "SEARCH_TYPE_MH_ERECORDS_PROPERTY_REGISTER",
+          "SEARCH_TYPE_MH_SVAMITVA_ENQUIRY_REGISTER",
+          "SEARCH_TYPE_MH_SVAMITVA_MAP",
+          "SEARCH_TYPE_MH_EMOJNI_K_PRAT",
+          "SEARCH_TYPE_MH_DIGI_MAPS_TIPPAN",
+          "SEARCH_TYPE_MH_DIGI_MAPS_KATE_PHALNI",
+          "SEARCH_TYPE_MH_DIGI_MAPS_PHALNI",
+          "SEARCH_TYPE_MH_DIGI_MAPS_FAIR_SKETCH",
+          "SEARCH_TYPE_MH_DIGI_MAPS_COURT_WATAP",
+          "SEARCH_TYPE_MH_DIGI_MAPS_SAVISTAR_BHUMAPAN",
+          "SEARCH_TYPE_MH_DIGI_MAPS_GATBOOK",
+          "SEARCH_TYPE_MH_DIGI_MAPS_TRIANGULATION",
+          "SEARCH_TYPE_MH_DIGI_MAPS_CLOTH_MOUNTED",
+          "SEARCH_TYPE_MH_DIGI_MAPS_CITY_SURVEY",
+          "SEARCH_TYPE_MH_DIGI_MAPS_LAND_ACQUISITION",
+          "SEARCH_TYPE_MH_DIGI_MAPS_NA_MAP",
+          "SEARCH_TYPE_MH_DIGI_MAPS_OTHER",
+          "SEARCH_TYPE_MH_PCMC_BUILDING_PERMISSION_METADATA",
+          "SEARCH_TYPE_MH_PCMC_BUILDING_PERMISSION_DOCS",
+          "SEARCH_TYPE_MH_MCGM_BUILDING_PERMISSION_METADATA",
+          "SEARCH_TYPE_MH_MCGM_BUILDING_PERMISSION_DOCS",
+          "SEARCH_TYPE_MH_BHULEKH_MAHABHUMI_712_BY_NAME",
+          "SEARCH_TYPE_MH_BHULEKH_MAHABHUMI_8A_712_NAMES",
+          "SEARCH_TYPE_MH_BHULEKH_MAHABHUMI_712_BY_SURVEY",
+          "SEARCH_TYPE_MH_BHULEKH_MAHABHUMI_8A_BY_NAME",
+          "SEARCH_TYPE_MH_BHULEKH_MAHABHUMI_8A_BY_KHATA",
+          "SEARCH_TYPE_MH_RERA_REGISTRATION_CERTIFICATE",
+          "SEARCH_TYPE_MH_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_MH_EASR_GUIDELINE_VALUE",
+          "SEARCH_TYPE_MP_GUIDELINE_VALUE",
+          "SEARCH_TYPE_MH_PUNE_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MH_NASHIK_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MH_NAGPUR_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MH_NANDED_PROPERTY_TAX_BY_OWNER_NAME",
+          "SEARCH_TYPE_MH_NANDED_PROPERTY_TAX_HISTORY",
+          "SEARCH_TYPE_MH_NANDED_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MH_CHANDRAPUR_PROPERTY_TAX_BY_OWNER_NAME",
+          "SEARCH_TYPE_MH_CHANDRAPUR_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MH_CHANDRAPUR_PROPERTY_TAX_HISTORY",
+          "SEARCH_TYPE_MH_MCGM_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_MH_MCGM_BUILDING_ID",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_SATBARA",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_PROPERTY_CARD",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_MOJANI",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_SATBARA_NOTICE",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_PROPERTY_CARD_NOTICE",
+          "SEARCH_TYPE_MH_AAPLI_CHAWADI_MOJANI_NOTICE",
+          "SEARCH_TYPE_MH_MCGM_BUILDINGS_BY_OWNER_NAME",
+          "SEARCH_TYPE_MP_BHOPAL_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_MP_BHOPAL_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_MP_SAMPADA_PROTEST_CHECK",
+          "SEARCH_TYPE_MP_SAMPADA_DUTY_RULES",
+          "SEARCH_TYPE_MP_SAMPADA_GUIDELINE_RATE",
+          "SEARCH_TYPE_MP_SAMPADA_ESTAMP_VERIFICATION",
+          "SEARCH_TYPE_MP_SAMPADA_LINKED_DOCUMENTS",
+          "SEARCH_TYPE_MH_DP_SHEET_CTS",
+          "SEARCH_TYPE_MH_DP_SHEET_FP",
+          "SEARCH_TYPE_MH_INDEX_2013_CURRENT_BY_NAME",
+          "SEARCH_TYPE_MH_INDEX_2013_CURRENT_DOCUMENT",
+          "SEARCH_TYPE_MH_INDEX_2013_CURRENT_META",
+          "SEARCH_TYPE_MH_FREE_SEARCH_IGR_DOCUMENT_NUMBER",
+          "SEARCH_TYPE_MH_ESEARCH_EC_FEE",
+          "SEARCH_TYPE_MH_ESEARCH_EC",
+          "SEARCH_TYPE_MH_IGREVAL_GUIDELINE_VALUE",
+          "SEARCH_TYPE_UP_GUIDELINE_VALUE",
+          "SEARCH_TYPE_UP_BANNED_PROPERTIES",
+          "SEARCH_TYPE_MH_MIDC_INDUSTRIAL_AREAS",
+          "TN_EC_DOC",
+          "SEARCH_TYPE_TN_EC_DOC_V3",
+          "SEARCH_TYPE_TN_DOCUMENT_STATUS",
+          "TN_EC_TOWN_SURVEY",
+          "TN_TSLR",
+          "SEARCH_TYPE_TN_ESERVICES_A_EXTRACT",
+          "SEARCH_TYPE_TN_TSLR_MAPS",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2002",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2003",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2007",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2012",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2017",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2023",
+          "SEARCH_TYPE_TN_GUIDELINE_VALUE_2024",
+          "SEARCH_TYPE_TN_VILLAGE_MAP",
+          "SEARCH_TYPE_TN_LANDSURVEY_VILLAGE_MAP",
+          "SEARCH_TYPE_TN_LANDSURVEY_VILLAGE_MAP_ALL_SHEETS",
+          "SEARCH_TYPE_TN_SIPCOT_INDUSTRIAL_PARKS",
+          "SEARCH_TYPE_TN_CMDA_CHENNAI_LAND_USE_MAP",
+          "SEARCH_TYPE_TN_RERA_PROJECTS",
+          "SEARCH_TYPE_TN_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_TN_ONLINE_PPA_RECENT_PERMITS",
+          "SEARCH_TYPE_TN_ONLINE_PPA_PERMIT_DOCS",
+          "SEARCH_TYPE_TN_CMDA_REGULARISED_LAYOUT",
+          "SEARCH_TYPE_TN_URBAN_PROPERTY_TAX_BY_ASSESSMENT_NO",
+          "SEARCH_TYPE_TN_URBAN_PROPERTY_TAX_BY_OLD_ASSESSMENT_NO",
+          "SEARCH_TYPE_TN_URBAN_PROPERTY_TAX_HISTORY",
+          "SEARCH_TYPE_TN_URBAN_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_TN_URBAN_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_TN_GCC_PROPERTY_TAX_BY_BILL_NO",
+          "SEARCH_TYPE_TN_GCC_PROPERTIES_BY_MOBILE_NO",
+          "SEARCH_TYPE_TN_GCC_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_TN_GCC_PROPERTIES_BY_ADDRESS",
+          "SEARCH_TYPE_TN_GCC_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_TN_GCC_BPA_APPLICATION_BY_PLAN_NO",
+          "SEARCH_TYPE_TN_GCC_BPA_APPLICATIONS_BY_APPLICANT_NAME",
+          "SEARCH_TYPE_TN_GCC_BPA_APPLICATIONS_BY_ADDRESS",
+          "SEARCH_TYPE_TN_HRCE_TEMPLE_LAND_CHECK",
+          "TELANGANA_HMDA_LAND_INFO",
+          "TS_DHARANI_LAND_STATUS",
+          "TELANGANA_CC_PREVIEW_INFO_BY_NAME",
+          "TELANGANA_CC_PREVIEW_INFO_BY_APARTMENT",
+          "TS_TITLE_FLOW",
+          "TS_IGRS_MARKET_VALUE",
+          "TS_SURVEY_MAP",
+          "SEARCH_TYPE_TS_HYDRA_LAKE_DOCS",
+          "SEARCH_TYPE_TS_PROHIBITED_PROPERTY",
+          "SEARCH_TYPE_TS_VILLAGE_MAP",
+          "SEARCH_TYPE_TS_EC_BY_DOC_DUPLICATE",
+          "SEARCH_TYPE_TS_EC_BY_DOOR_DUPLICATE",
+          "SEARCH_TYPE_TG_BHUBHARATI_EC",
+          "TG_BHUBHARATI_EC_OWNER_NAME",
+          "TG_URBAN_NAME_BY_SRO",
+          "TG_URBAN_NAME_BY_SRO_VILLAGE",
+          "TG_URBAN_APARTMENT_BY_SRO",
+          "TG_URBAN_APARTMENT_BY_SRO_VILLAGE",
+          "TG_LRS_BY_APPLICATION_NO",
+          "TG_EC_REPORT",
+          "TG_URBAN_EC_BY_DOC_PREREG",
+          "SEARCH_TYPE_WB_OPTICS_MUNICIPALITY_PROPERTY_TAX",
+          "SEARCH_TYPE_WB_ROR",
+          "SEARCH_TYPE_WB_KMCGOV_ENCUMBRANCE_CERTIFICATION",
+          "SEARCH_TYPE_WB_DEED_BY_DEED_NO",
+          "SEARCH_TYPE_WB_DEED_BY_NAME",
+          "SEARCH_TYPE_WB_DEED_PROPERTY_DETAILS",
+          "SEARCH_TYPE_WB_PLOT_MAP",
+          "SEARCH_TYPE_WB_MOUZA_MAP",
+          "SEARCH_TYPE_WB_URBAN_PT_SEARCH_BY_NAME",
+          "SEARCH_TYPE_WB_RERA_APPROVED_PROJECTS",
+          "SEARCH_TYPE_WB_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_WB_BANGLARBHUMI_RS_LR_PLOT",
+          "SEARCH_TYPE_WB_BANGLARBHUMI_MUTATION_STATUS_BY_DEED",
+          "SEARCH_TYPE_WB_BANGLARBHUMI_MUTATION_STATUS_BY_PLOT_KHATIAN",
+          "SEARCH_TYPE_WB_OPTICS_HOLDINGS_BY_PARTIAL_HOLDING_NO",
+          "SEARCH_TYPE_WB_OPTICS_PROPERTY_TAX_BY_ASSESSEE_ID",
+          "SEARCH_TYPE_WB_KMC_UNPAID_PROPERTY_TAX",
+          "SEARCH_TYPE_WB_DEED_PARTIES",
+          "SEARCH_TYPE_WB_APARTMENT_MARKET_VALUE",
+          "SEARCH_TYPE_WB_DEED_STATUS",
+          "SEARCH_TYPE_WB_DEED_BY_DEED_NO_V4",
+          "SEARCH_TYPE_WB_DEED_BY_NAME_V4",
+          "SEARCH_TYPE_WB_DEED_PROPERTY_DETAILS_V4",
+          "SEARCH_TYPE_GA_PROPERTY_REGISTER",
+          "SEARCH_TYPE_GA_DSLR_ROR",
+          "SEARCH_TYPE_GA_DSLR_BHUNAKSHA",
+          "SEARCH_TYPE_PB_JAMABANDI",
+          "SEARCH_TYPE_PB_RERA_PROJECTS",
+          "SEARCH_TYPE_PB_RERA_PROJECT_DETAILS",
+          "SEARCH_TYPE_PB_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_PB_INDUSTRY_FOCAL_POINTS",
+          "SEARCH_TYPE_PB_COLLECTOR_RATE",
+          "SEARCH_TYPE_PB_MSEVA_PROPERTY",
+          "SEARCH_TYPE_PB_MSEVA_PROPERTY_TAX_RECEIPT",
+          "SEARCH_TYPE_PB_MSEVA_PROPERTY_TAX_HISTORY",
+          "SEARCH_TYPE_PB_ROZNAMCHA",
+          "SEARCH_TYPE_PB_REGISTRY_DEED_BY_KHEWAT",
+          "SEARCH_TYPE_PB_REGISTRY_DEED_BY_NAME",
+          "SEARCH_TYPE_PB_MUTATION",
+          "SEARCH_TYPE_PB_INTEGRATED_PROPERTY",
+          "SEARCH_TYPE_PB_ENAKSHA_APPROVED_COLONIES",
+          "SEARCH_TYPE_PB_ENAKSHA_BUILDING_PLAN_NOC",
+          "SEARCH_TYPE_PB_RERA_ORDER_JUDGEMENTS",
+          "SEARCH_TYPE_PB_RERA_PUBLIC_REGISTERS",
+          "SEARCH_TYPE_PB_CADASTRAL_MAP",
+          "SEARCH_TYPE_PY_RERA_PROJECTS",
+          "SEARCH_TYPE_PY_RERA_PROJECT_DETAILS",
+          "SEARCH_TYPE_PY_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_PY_GLR_GUIDELINE_VALUE",
+          "SEARCH_TYPE_PY_EPATHIRAPATHIVU_EC",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2080_KHARIF",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2080_RABI",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2080_ZAID",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2081_KHARIF",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2081_RABI",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2081_ZAID",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2082_KHARIF",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2082_RABI",
+          "SEARCH_TYPE_RJ_GIRDAWARI_2082_ZAID",
+          "WB_BANGLARBHUMI_ROR",
+          "CERSAI_ASSET_SEARCH",
+          "CERSAI_ASSET_DETAILS_SEARCH",
+          "CERSAI_DEBTOR_BASED_SEARCH",
+          "MCA_COMPANY_NAME_SEARCH",
+          "SEARCH_TYPE_GST_TAXPAYER_SEARCH",
+          "DRAT_CASE_DETAIL",
+          "DRT_CASE_DETAIL",
+          "ECOURTS_CASE_BY_PARTY_NAME",
+          "ECOURTS_CASE_BY_CASE_NUMBER",
+          "ECOURTS_CASE_BY_FILING_NUMBER",
+          "ECOURTS_CASE_BY_ADVOCATE",
+          "ECOURTS_CASE_BY_FIR_NUMBER",
+          "ECOURTS_CASE_BY_ACT",
+          "ECOURTS_CASE_BY_CASE_TYPE",
+          "ECOURTS_HIGH_COURT_CASE_BY_CASE_NUMBER",
+          "ECOURTS_HIGH_COURT_CASE_BY_FILING_NUMBER",
+          "ECOURTS_HIGH_COURT_CASE_BY_CNR",
+          "ECOURTS_HIGH_COURT_CASE_BY_FIR_NUMBER",
+          "ECOURTS_HIGH_COURT_CASE_BY_ACT",
+          "ECOURTS_HIGH_COURT_CASE_BY_CASE_TYPE",
+          "ECOURTS_HIGH_COURT_CASE_BY_PARTY_NAME",
+          "ECOURTS_HIGH_COURT_CASE_BY_ADVOCATE",
+          "ECOURTS_HIGH_COURT_ORDERS_BY_CASE_NUMBER",
+          "ECOURTS_HIGH_COURT_ORDERS_BY_PARTY_NAME",
+          "ECOURTS_HIGH_COURT_ORDER_COPY",
+          "ECOURTS_HIGH_COURT_ORDERS_BY_COURT_NUMBER",
+          "ECOURTS_HIGH_COURT_ORDERS_BY_ORDER_DATE",
+          "ECOURTS_HIGH_COURT_ORDERS_BY_NEUTRAL_CITATION",
+          "ECOURTS_ORDER_COPY_BY_CNR",
+          "ECOURTS_ORDER_BY_PARTY_NAME",
+          "ECOURTS_ORDER_BY_CASE_NUMBER",
+          "ECOURTS_ORDER_BY_COURT_NUMBER",
+          "ECOURTS_ORDER_BY_ORDER_DATE",
+          "SEARCH_TYPE_AITSR_PROPERTY_CHECK",
+          "SEARCH_TYPE_TG_EC_SEARCH_BY_AADHAAR",
+          "SEARCH_TYPE_ANDHRA_PRADESH_FMB_V2",
+          "SEARCH_TYPE_ANDHRA_PRADESH_LP_V2",
+          "SEARCH_TYPE_ANDHRA_PRADESH_FMB_LP_V3",
+          "SEARCH_TYPE_ANDHRA_PRADESH_FMB_LP_FULL_VILLAGE_V2",
+          "SEARCH_TYPE_AP_NON_AGRI_GUIDELINE_VALUE_V2",
+          "SEARCH_TYPE_AP_AGRI_GUIDELINE_VALUE_V2",
+          "SEARCH_TYPE_AP_ROR_1B_V2",
+          "SEARCH_TYPE_AP_ROR_1B_PATTADHAR_V2",
+          "SEARCH_TYPE_KA_SALE_DEED_V2",
+          "SEARCH_TYPE_AP_ADANGAL_SURVEY_V2",
+          "SEARCH_TYPE_AP_ADANGAL_LP_V2",
+          "SEARCH_TYPE_AP_ADANGAL_V3",
+          "SEARCH_TYPE_AP_ROR_1B_V3",
+          "SEARCH_TYPE_AP_ROR_1B_PATTADHAR_V3",
+          "SEARCH_TYPE_KA_AKARBAND_V2",
+          "SEARCH_TYPE_KA_MUTATION_REGULAR_V2",
+          "SEARCH_TYPE_KA_MUTATION_CERTIFIED_V2",
+          "SEARCH_TYPE_KA_RTC_REGULAR_V2",
+          "SEARCH_TYPE_KA_RTC_CERTIFIED_V2",
+          "SEARCH_TYPE_KA_RTC_OWNER_NAME",
+          "SEARCH_TYPE_KA_SURVEY_MAP_V2",
+          "SEARCH_TYPE_KA_VILLAGE_MAP_V2",
+          "SEARCH_TYPE_KA_DIGITIZED_SKETCH",
+          "SEARCH_TYPE_KA_RDSERVICES_SURVEY_DOCUMENTS",
+          "SEARCH_TYPE_KA_RDSERVICES_RCCMS_COURT_CASES",
+          "SEARCH_TYPE_KA_KIADB_INDUSTRIAL_AREAS",
+          "SEARCH_TYPE_KA_LAKE_SURVEY_MAP",
+          "SEARCH_TYPE_KA_LAKE_ENCROACHMENT_MAP",
+          "SEARCH_TYPE_KA_NON_AGRI_PANCHAYAT",
+          "SEARCH_TYPE_KA_NON_AGRI_MUNICIPAL",
+          "SEARCH_TYPE_KA_BBMP_OC",
+          "SEARCH_TYPE_KA_BBMP_CC",
+          "SEARCH_TYPE_KA_BBMP_APPROVALS",
+          "SEARCH_TYPE_KA_BBMP_RECENT_APPROVALS",
+          "SEARCH_TYPE_KA_BBMP_APPROVAL_DOCS",
+          "SEARCH_TYPE_KA_BBMP_RECENT_SHORTFALL",
+          "SEARCH_TYPE_KA_BBMP_SHORTFALL_DOCS",
+          "SEARCH_TYPE_KA_GUIDELINE_VALUE_23_24",
+          "SEARCH_TYPE_KA_RERA_PROJECTS",
+          "SEARCH_TYPE_KA_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_KA_DISHANK_ERROR_LOG",
+          "SEARCH_TYPE_KA_BBMP_EAASTHI_EPID",
+          "SEARCH_TYPE_KA_PANCHAYAT_PROPERTY_TAX",
+          "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX",
+          "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_PID",
+          "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID",
+          "SEARCH_TYPE_KA_BDA_LAND_USE",
+          "SEARCH_TYPE_KA_FMS",
+          "SEARCH_TYPE_KA_KALABURGI_PT_PID",
+          "SEARCH_TYPE_KA_KALABURGI_PT_PNO",
+          "SEARCH_TYPE_KA_KALABURGI_PT_OWNER_NAME",
+          "SEARCH_TYPE_LK_FAIR_AREA",
+          "SEARCH_TYPE_UP_PLOT_MAP_V2",
+          "SEARCH_TYPE_RJ_DLC_CIRCLE_RATE_RURAL",
+          "SEARCH_TYPE_RJ_DLC_CIRCLE_RATE_URBAN",
+          "SEARCH_TYPE_RJ_BHUNAKSHA_NATKAL",
+          "SEARCH_TYPE_RAJASTHAN_DEED_RURAL",
+          "SEARCH_TYPE_RAJASTHAN_DEED_URBAN",
+          "AP_CARDPRIMME_NAME_BY_SRO",
+          "AP_CARDPRIMME_NAME_BY_VILLAGE",
+          "RAJASTHAN_REVENUE_COURT_CASE",
+          "AP_LEGACY_NAME_BY_SRO",
+          "AP_LEGACY_NAME_BY_VILLAGE",
+          "SEARCH_TYPE_TG_TIPPON_MAPS",
+          "SEARCH_TYPE_TG_SETHWAR_MAPS",
+          "SEARCH_TYPE_TG_OLD_VILLAGE_MAPS",
+          "SEARCH_TYPE_TG_VILLAGE_SURVEY_MAPS",
+          "SEARCH_TYPE_RJ_EPANJIYAN_FEES_MASTER",
+          "SEARCH_TYPE_RJ_EPANJIYAN_REVENUE",
+          "SEARCH_TYPE_RJ_CS_LD",
+          "SEARCH_TYPE_RAJASTHAN_CERTIFIED_JAMABANDI",
+          "SEARCH_TYPE_RAJASTHAN_OLD_JAMABANDI",
+          "SEARCH_TYPE_RAJASTHAN_CHAUSALA_JAMABANDI",
+          "SEARCH_TYPE_RAJASTHAN_APNAKHATA_BY_MUTATION",
+          "SEARCH_TYPE_RAJASTHAN_APNAKHATA_BY_CORRECTION",
+          "SEARCH_TYPE_RAJASTHAN_APNAKHATA_SURVEY_RESURVEY",
+          "SEARCH_TYPE_RAJASTHAN_APNAKHATA_NAME_SEARCH",
+          "SEARCH_TYPE_RJ_UD_TAX_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_TG_BHUBHARATI_LAND_STATUS",
+          "SEARCH_TYPE_TG_CDMA_PROPERTY_TAX_RECEIPT_BY_PTIN",
+          "SEARCH_TYPE_TG_GHMC_PTIN_BY_DOOR_NO",
+          "SEARCH_TYPE_TG_GHMC_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_TG_GHMC_PROPERTY_TAX",
+          "SEARCH_TYPE_TG_CDMA_PTIN_BY_OWNER_NAME",
+          "SEARCH_TYPE_TG_CDMA_PTIN_BY_DOOR_NO",
+          "SEARCH_TYPE_TG_GHMC_MUTATION_CERTIFICATE",
+          "SEARCH_TYPE_TG_CDMA_MUTATION_CERTIFICATE",
+          "SEARCH_TYPE_TG_SPDCL_BILL",
+          "SEARCH_TYPE_TG_NPDCL_BILL",
+          "SEARCH_TYPE_TG_TGBPASS_BUILDING_PERMISSION",
+          "SEARCH_TYPE_TS_BUILD_NOW_PERMITS",
+          "SEARCH_TYPE_TS_BUILD_NOW_PERMIT_DOCS",
+          "SEARCH_TYPE_TG_GHMC_TDR",
+          "SEARCH_TYPE_TS_FMS",
+          "SEARCH_TYPE_TG_IGRS_REGISTRATIONS",
+          "SEARCH_TYPE_TG_APARTMENT_JUDGE",
+          "SEARCH_TYPE_TG_APARTMENT_PEERS",
+          "SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME",
+          "SEARCH_TYPE_TG_LAND_GROWTH",
+          "SEARCH_TYPE_TG_FAMILY_PROPERTY",
+          "SEARCH_TYPE_TG_BHUBHARATI_PARCEL_OWNER",
+          "SEARCH_TYPE_TG_PROHIBITED_AGRI",
+          "SEARCH_TYPE_TG_PROHIBITED_NON_AGRI",
+          "SEARCH_TYPE_UP_BHULEKH_KHASRA",
+          "SEARCH_TYPE_UP_BHULEKH_LAND_TYPE_REPORT",
+          "SEARCH_TYPE_UP_GNIDA_ABADI_PLOT_ALLOTMENT",
+          "SEARCH_TYPE_UP_BHULEKH_OWNER_NAME",
+          "SEARCH_TYPE_GDA_APPROVED_BUILDING_PLAN",
+          "SEARCH_TYPE_NOIDA_PIMS_ALLOTTEE",
+          "SEARCH_TYPE_UP_RERA_PROJECT_SEARCH_BY_DISTRICT",
+          "SEARCH_TYPE_TELANGANA_RERA_LIST_SEARCH_BY_PROJECT_NAME",
+          "SEARCH_TYPE_TELANGANA_RERA_LIST_SEARCH_BY_PROMOTER_NAME",
+          "SEARCH_TYPE_TG_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_TG_TSIIC_INDUSTRIAL_PARKS",
+          "SEARCH_TYPE_UP_RERA_PROJECT_SEARCH_BY_PROJECT_NAME",
+          "SEARCH_TYPE_UP_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_UP_RERA_JUDGEMENT_SEARCH_BY_PROMOTER",
+          "SEARCH_TYPE_UP_E_NAGAREWAUP_PROPERTY_TAX",
+          "SEARCH_TYPE_UP_E_NAGAREWAUP_OWNER_NAME",
+          "SEARCH_TYPE_UP_UPSIDA_LAND_BANK",
+          "SEARCH_TYPE_UP_AVP_AUCTION_PROPERTY",
+          "SEARCH_TYPE_UP_YEIDA_PROPERTY_ARCHIVE",
+          "SEARCH_TYPE_UP_GNIDA_BUILDER_DEFAULTER",
+          "SEARCH_TYPE_UP_VAAD_REVENUE_COURT_CASES",
+          "SEARCH_TYPE_UP_VAAD_REVENUE_COURT_CASE_DETAIL",
+          "SEARCH_TYPE_CH_ROR_BY_KHEWAT",
+          "SEARCH_TYPE_CH_ROR_BY_KHASRA",
+          "SEARCH_TYPE_CH_DEED_HOUSING_NO",
+          "SEARCH_TYPE_UK_BHULEKH_ROR_BY_KHASRA",
+          "SEARCH_TYPE_UK_BHULEKH_ROR_SEARCH_BY_KHATA",
+          "SEARCH_TYPE_UK_SIIDCUL_INDUSTRIAL_ESTATES",
+          "SEARCH_TYPE_UK_IGRS_CIRCLE_RATES",
+          "SEARCH_TYPE_UK_BHULEKH_TRANSACTION_BY_PARTY",
+          "SEARCH_TYPE_UK_BUYER_NAME",
+          "SEARCH_TYPE_TR_JAMI_PLOT_TRANSACTION",
+          "SEARCH_TYPE_TR_JAMI_MUTATION_REPORT",
+          "SEARCH_TYPE_MH_RERA_APPROVED_PROJECTS",
+          "SEARCH_TYPE_SK_REVENUE_CALCULATOR",
+          "SEARCH_TYPE_RJ_PUBLIC_DUES",
+          "SEARCH_TYPE_SK_PARCHA",
+          "SEARCH_TYPE_SK_PROPERTY_DETAILS",
+          "SEARCH_TYPE_MP_SAMPADA_DOC_SEARCH",
+          "SEARCH_TYPE_MP_RERA_PROJECTS",
+          "SEARCH_TYPE_MP_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_MP_SAMPADA_NAME_SEARCH",
+          "SEARCH_TYPE_MP_BHULEKH_KHASRA",
+          "SEARCH_TYPE_MP_BHULEKH_KHATAUNI",
+          "SEARCH_TYPE_MP_BHULEKH_MAP",
+          "SEARCH_TYPE_MP_BHULEKH_AABADI_ROR",
+          "SEARCH_TYPE_MP_RCMS_MUTATION_STATUS",
+          "SEARCH_TYPE_LEI_SEARCH",
+          "SEARCH_TYPE_CRZ_COASTAL_MAP",
+          "SEARCH_TYPE_KL_PROHIBITED_PROPERTIES",
+          "SEARCH_TYPE_KL_UNDER_VALUE_STATUS",
+          "SEARCH_TYPE_KL_REVENUE_POKKUVARAVU",
+          "SEARCH_TYPE_KL_REVENUE_TAX_DUES_OWNERSHIP",
+          "SEARCH_TYPE_KL_REVENUE_TRANSACTION_REPORT",
+          "SEARCH_TYPE_KL_RERA_PROJECTS",
+          "SEARCH_TYPE_KL_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_KL_FAIR_VALUE",
+          "SEARCH_TYPE_KL_GAHAN_FILE_DETAILS",
+          "SEARCH_TYPE_BH_RERA_PROJECTS_BY_LOCATION",
+          "SEARCH_TYPE_BH_RERA_PROJECTS_BY_PROMOTER_NAME",
+          "SEARCH_TYPE_BH_RERA_PROJECTS_BY_PROJECT_NAME",
+          "SEARCH_TYPE_BH_RERA_PROJECTS_BY_REGISTRATION_NO",
+          "SEARCH_TYPE_BH_RERA_PROJECTS_BY_FLOOR_TYPE",
+          "SEARCH_TYPE_BH_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_BH_MVR_GUIDELINE_VALUE",
+          "SEARCH_TYPE_BH_EMUTATION_MUTATION_STATUS",
+          "SEARCH_TYPE_BH_DEED_SEARCH_BY_PARTY_NAME",
+          "SEARCH_TYPE_BH_EMUTATION_JAMABANDI",
+          "SEARCH_TYPE_BH_EMUTATION_JAMABANDI_BY_NAME",
+          "SEARCH_TYPE_BH_EMUTATION_JAMABANDI_BY_PLOT",
+          "SEARCH_TYPE_BH_PMC_PROPERTY_BY_OWNER_NAME",
+          "SEARCH_TYPE_BH_PMC_HOLDING_TAX_DUES",
+          "SEARCH_TYPE_BH_ENIBANDHAN_PROHIBITED_PROPERTIES",
+          "SEARCH_TYPE_BH_ENIBANDHAN_APPLICATION_STATUS",
+          "SEARCH_TYPE_RJ_RERA_PROJECTS_BY_TEHSIL",
+          "SEARCH_TYPE_RJ_RERA_PROJECTS_BY_DISTRICT",
+          "SEARCH_TYPE_RJ_RERA_PROJECT_CERTIFICATE",
+          "SEARCH_TYPE_RJ_RIICO_INDUSTRIAL_AREAS",
+          "SEARCH_TYPE_RJ_RERA_PROJECTS_STATEWIDE",
+          "SEARCH_TYPE_RJ_RERA_PROMOTER_ORDERS",
+          "SEARCH_TYPE_RJ_IGRS_DASHBOARD",
+          "SEARCH_TYPE_TN_FMS",
+          "SEARCH_TYPE_TN_GIS_FIND_BY_POINT",
+          "SEARCH_TYPE_MH_MUMBAI_LAND_USE",
+          "SEARCH_TYPE_MH_FMS"
+        ]
+      },
+      "Session": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token",
+          "email"
+        ],
+        "title": "Session"
+      },
+      "SignedOut": {
+        "properties": {
+          "signed_out": {
+            "type": "boolean",
+            "title": "Signed Out"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "signed_out"
+        ],
+        "title": "SignedOut"
+      },
+      "SignedUp": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "starting_credit": {
+            "type": "integer",
+            "title": "Starting Credit"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "key_prefix",
+          "starting_credit",
+          "message"
+        ],
+        "title": "SignedUp"
+      },
+      "SignupRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Name",
+            "default": ""
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Role",
+            "default": ""
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Company",
+            "default": ""
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Phone",
+            "default": ""
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Website",
+            "default": ""
+          },
+          "use_case": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Use Case",
+            "default": ""
+          },
+          "shown_to": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Shown To",
+            "default": ""
+          },
+          "volume": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Volume",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Description",
+            "default": ""
+          },
+          "terms": {
+            "type": "boolean",
+            "title": "Terms",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SignupRequest"
+      },
+      "StartingCreditOffer": {
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "covers": {
+            "type": "string",
+            "title": "Covers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amount",
+          "unit",
+          "covers"
+        ],
+        "title": "StartingCreditOffer"
+      },
+      "StateCandidate": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "resend_with": {
+            "$ref": "#/components/schemas/ResendState"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "state",
+          "resend_with"
+        ],
+        "title": "StateCandidate"
+      },
+      "TopUp": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "currency": {
+            "type": "string",
+            "const": "INR",
+            "title": "Currency"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "refunded"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "amount",
+          "unit",
+          "currency",
+          "status",
+          "created_at"
+        ],
+        "title": "TopUp"
+      },
+      "TopUpRequest": {
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Amount"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "amount"
+        ],
+        "title": "TopUpRequest"
+      },
+      "Usage": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "by_day": {
+            "items": {
+              "$ref": "#/components/schemas/UsageDay"
+            },
+            "type": "array",
+            "title": "By Day"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "outcomes": {
+            "$ref": "#/components/schemas/Outcomes"
+          },
+          "by_product": {
+            "items": {
+              "$ref": "#/components/schemas/ProductUsage"
+            },
+            "type": "array",
+            "title": "By Product"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days",
+          "by_day",
+          "totals",
+          "outcomes",
+          "by_product"
+        ],
+        "title": "Usage"
+      },
+      "UsageDay": {
+        "properties": {
+          "spent": {
+            "type": "integer",
+            "title": "Spent"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "resolves": {
+            "type": "integer",
+            "title": "Resolves"
+          },
+          "requests": {
+            "type": "integer",
+            "title": "Requests"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spent",
+          "documents",
+          "resolves",
+          "requests",
+          "day"
+        ],
+        "title": "UsageDay"
+      },
+      "UsageTotals": {
+        "properties": {
+          "spent": {
+            "type": "integer",
+            "title": "Spent"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "resolves": {
+            "type": "integer",
+            "title": "Resolves"
+          },
+          "requests": {
+            "type": "integer",
+            "title": "Requests"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spent",
+          "documents",
+          "resolves",
+          "requests"
+        ],
+        "title": "UsageTotals"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifyLoginRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "VerifyLoginRequest"
+      },
+      "Wallet": {
+        "properties": {
+          "balance": {
+            "type": "integer",
+            "title": "Balance"
+          },
+          "unit": {
+            "type": "string",
+            "const": "paise",
+            "title": "Unit"
+          },
+          "currency": {
+            "type": "string",
+            "const": "INR",
+            "title": "Currency"
+          },
+          "price_per_document": {
+            "type": "integer",
+            "title": "Price Per Document"
+          },
+          "price_per_resolve": {
+            "type": "integer",
+            "title": "Price Per Resolve"
+          },
+          "documents_left": {
+            "type": "integer",
+            "title": "Documents Left"
+          },
+          "charges": {
+            "items": {
+              "$ref": "#/components/schemas/Charge"
+            },
+            "type": "array",
+            "title": "Charges"
+          },
+          "document_requests": {
+            "$ref": "#/components/schemas/RequestCounts"
+          },
+          "caps": {
+            "$ref": "#/components/schemas/Caps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "balance",
+          "unit",
+          "currency",
+          "price_per_document",
+          "price_per_resolve",
+          "documents_left",
+          "charges",
+          "document_requests",
+          "caps"
+        ],
+        "title": "Wallet"
+      },
+      "WalletPaymentFields": {
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Uuid"
+          },
+          "wallet_balance_uuid": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Wallet Balance Uuid"
+          },
+          "razorpay_order_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Razorpay Order Id"
+          },
+          "created_by_user_id": {
+            "type": "integer",
+            "title": "Created By User Id"
+          },
+          "is_credit": {
+            "type": "boolean",
+            "title": "Is Credit"
+          },
+          "amount_paisa": {
+            "type": "integer",
+            "title": "Amount Paisa"
+          },
+          "reference_info": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Info"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WalletPaymentStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uuid",
+          "wallet_balance_uuid",
+          "created_by_user_id",
+          "is_credit",
+          "amount_paisa",
+          "reference_info",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "WalletPaymentFields"
+      },
+      "WalletPaymentStatus": {
+        "type": "string",
+        "enum": [
+          "created",
+          "attempted",
+          "confirmed",
+          "refunded"
+        ],
+        "title": "WalletPaymentStatus"
+      }
+    },
+    "securitySchemes": {
+      "DeveloperApiKey": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "DeveloperSession": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+*.test
+*.out
+/openapi.download.json
+.DS_Store
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

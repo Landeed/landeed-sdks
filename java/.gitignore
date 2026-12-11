@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+__pycache__/
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

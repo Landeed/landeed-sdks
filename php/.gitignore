@@ -1,0 +1,6 @@
+.phpunit.cache/
+.phpunit.result.cache
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

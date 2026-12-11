@@ -1,0 +1,19 @@
+# Copied into the generator's output directory by scripts/generate.sh. Only src/main/java is
+# kept; the build, README and tests are this repository's own.
+pom.xml
+README.md
+build.gradle
+build.sbt
+settings.gradle
+gradle.properties
+gradle/**
+gradlew
+gradlew.bat
+.travis.yml
+.github/**
+git_push.sh
+.gitignore
+api/**
+docs/**
+src/test/**
+src/main/AndroidManifest.xml

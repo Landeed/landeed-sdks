@@ -1,0 +1,10 @@
+*.gem
+Gemfile.lock
+.bundle/
+vendor/bundle/
+coverage/
+.rspec_status
+
+# Copied from the repository root by scripts/generate.sh while generating
+/openapi.json
+/VERSION

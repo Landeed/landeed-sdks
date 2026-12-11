@@ -1,0 +1,10 @@
+# Only lib/ is kept (scripts/generate.sh); skip writing everything else.
+README.md
+composer.json
+phpunit.xml.dist
+git_push.sh
+.travis.yml
+.gitignore
+.php-cs-fixer.dist.php
+docs/**
+test/**

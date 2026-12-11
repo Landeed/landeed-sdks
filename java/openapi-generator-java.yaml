@@ -1,0 +1,20 @@
+generatorName: java
+library: native
+groupId: com.landeed
+artifactId: landeed-java
+invokerPackage: com.landeed.sdk
+apiPackage: com.landeed.sdk.api
+modelPackage: com.landeed.sdk.model
+serializationLibrary: jackson
+dateLibrary: java8
+hideGenerationTimestamp: true
+openApiNullable: false
+annotationLibrary: none
+documentationProvider: none
+useBeanValidation: false
+useJakartaEe: false
+useOneOfDiscriminatorLookup: true
+typeMappings:
+  integer: Long
+supportUrlQuery: false
+enumUnknownDefaultCase: true
