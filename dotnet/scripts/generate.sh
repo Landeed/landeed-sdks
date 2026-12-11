@@ -11,6 +11,7 @@ python3 scripts/prepare_openapi.py openapi.json obj/openapi.kiota.json
 
 # No network: Kiota's update check fails (and is dropped from the log below) and nothing
 # reaches its telemetry.
+docker pull --quiet "$KIOTA_IMAGE" >/dev/null
 log=$(mktemp)
 docker run --rm --network none \
   --user "$(id -u):$(id -g)" -e HOME=/tmp \
