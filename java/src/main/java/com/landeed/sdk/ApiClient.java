@@ -168,7 +168,7 @@ public class ApiClient {
   public ApiClient() {
     this.builder = createDefaultHttpClientBuilder();
     this.mapper = createDefaultObjectMapper();
-    updateBaseUri("https://api.landeed.com/developer");
+    updateBaseUri("https://api.landeed.com/api/v1/developer");
     interceptor = null;
     readTimeout = null;
     connectTimeout = null;
@@ -186,7 +186,7 @@ public class ApiClient {
   public ApiClient(HttpClient.Builder builder, ObjectMapper mapper, String baseUri) {
     this.builder = builder;
     this.mapper = mapper;
-    updateBaseUri(baseUri != null ? baseUri : "https://api.landeed.com/developer");
+    updateBaseUri(baseUri != null ? baseUri : "https://api.landeed.com/api/v1/developer");
     interceptor = null;
     readTimeout = null;
     connectTimeout = null;

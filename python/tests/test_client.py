@@ -8,7 +8,7 @@ from landeed.api.catalogue import list_products
 from landeed.api.records import create_document_request
 from landeed.models import DocumentRequestRequest, DocumentRequestRequestFields
 
-BASE = "https://api.landeed.com/developer"
+BASE = "https://api.landeed.com/api/v1/developer"
 
 DOCUMENT_REQUEST = {
     "search_log_uuid": "5b0e7f0c-0d8a-4a43-9a51-7f6f0b9c2a11",

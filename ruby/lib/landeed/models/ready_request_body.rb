@@ -48,7 +48,7 @@ module Landeed
       {
         :'product' => :'String',
         :'address_id' => :'Integer',
-        :'fields' => :'Hash<String, FieldsValue2>',
+        :'fields' => :'Hash<String, OptionFieldsValue>',
         :'resolution_id' => :'String'
       }
     end

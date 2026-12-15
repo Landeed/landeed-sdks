@@ -112,7 +112,7 @@ wheels = [
 
 [[package]]
 name = "landeed"
-version = "1.0.0a1"
+version = "1.0.0a2"
 source = { editable = "." }
 dependencies = [
     { name = "attrs" },

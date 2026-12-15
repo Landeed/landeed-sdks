@@ -12,7 +12,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
 
     <PackageId>Landeed</PackageId>
-    <Version>1.0.0-alpha.1</Version>
+    <Version>1.0.0-alpha.2</Version>
     <Authors>Landeed</Authors>
     <Company>Landeed</Company>
     <Description>.NET client for the Landeed Developer API: Indian land records, encumbrance certificates and property documents.</Description>

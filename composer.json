@@ -20,7 +20,7 @@
         }
     ],
     "support": {
-        "docs": "https://api.landeed.com/developer/docs",
+        "docs": "https://web.landeed.com/developers/docs",
         "issues": "https://github.com/Landeed/landeed-sdks/issues",
         "source": "https://github.com/Landeed/landeed-sdks/tree/main/php"
     },

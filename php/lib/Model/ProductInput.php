@@ -61,7 +61,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => 'string',
         'required' => 'bool',
         'type' => 'string',
-        'from_list' => 'string'
+        'from_list' => 'string',
+        'filled_by_list' => 'string',
+        'choices' => 'mixed[]'
     ];
 
     /**
@@ -76,7 +78,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => null,
         'required' => null,
         'type' => null,
-        'from_list' => null
+        'from_list' => null,
+        'filled_by_list' => null,
+        'choices' => null
     ];
 
     /**
@@ -89,7 +93,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => false,
         'required' => false,
         'type' => false,
-        'from_list' => true
+        'from_list' => true,
+        'filled_by_list' => true,
+        'choices' => true
     ];
 
     /**
@@ -182,7 +188,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => 'label',
         'required' => 'required',
         'type' => 'type',
-        'from_list' => 'from_list'
+        'from_list' => 'from_list',
+        'filled_by_list' => 'filled_by_list',
+        'choices' => 'choices'
     ];
 
     /**
@@ -195,7 +203,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => 'setLabel',
         'required' => 'setRequired',
         'type' => 'setType',
-        'from_list' => 'setFromList'
+        'from_list' => 'setFromList',
+        'filled_by_list' => 'setFilledByList',
+        'choices' => 'setChoices'
     ];
 
     /**
@@ -208,7 +218,9 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'label' => 'getLabel',
         'required' => 'getRequired',
         'type' => 'getType',
-        'from_list' => 'getFromList'
+        'from_list' => 'getFromList',
+        'filled_by_list' => 'getFilledByList',
+        'choices' => 'getChoices'
     ];
 
     /**
@@ -273,6 +285,8 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('required', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('from_list', $data ?? [], null);
+        $this->setIfExists('filled_by_list', $data ?? [], null);
+        $this->setIfExists('choices', $data ?? [], null);
     }
 
     /**
@@ -316,6 +330,12 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['from_list'] === null && !$this->isNullableSetToNull('from_list')) {
             $invalidProperties[] = "'from_list' is required";
+        }
+        if ($this->container['filled_by_list'] === null && !$this->isNullableSetToNull('filled_by_list')) {
+            $invalidProperties[] = "'filled_by_list' is required";
+        }
+        if ($this->container['choices'] === null && !$this->isNullableSetToNull('choices')) {
+            $invalidProperties[] = "'choices' is required";
         }
         return $invalidProperties;
     }
@@ -470,6 +490,74 @@ class ProductInput implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['from_list'] = $from_list;
+
+        return $this;
+    }
+
+    /**
+     * Gets filled_by_list
+     *
+     * @return string|null
+     */
+    public function getFilledByList()
+    {
+        return $this->container['filled_by_list'];
+    }
+
+    /**
+     * Sets filled_by_list
+     *
+     * @param string|null $filled_by_list filled_by_list
+     *
+     * @return self
+     */
+    public function setFilledByList($filled_by_list)
+    {
+        if (is_null($filled_by_list)) {
+            array_push($this->openAPINullablesSetToNull, 'filled_by_list');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('filled_by_list', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['filled_by_list'] = $filled_by_list;
+
+        return $this;
+    }
+
+    /**
+     * Gets choices
+     *
+     * @return mixed[]|null
+     */
+    public function getChoices()
+    {
+        return $this->container['choices'];
+    }
+
+    /**
+     * Sets choices
+     *
+     * @param mixed[]|null $choices choices
+     *
+     * @return self
+     */
+    public function setChoices($choices)
+    {
+        if (is_null($choices)) {
+            array_push($this->openAPINullablesSetToNull, 'choices');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('choices', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['choices'] = $choices;
 
         return $this;
     }

@@ -57,7 +57,7 @@ final class ClientTest extends TestCase
 
         $this->assertSame([], $products->getProducts());
         $sent = $this->history[0]['request'];
-        $this->assertSame('https://api.landeed.com/developer/products?state=Karnataka', (string) $sent->getUri());
+        $this->assertSame('https://api.landeed.com/api/v1/developer/products?state=Karnataka', (string) $sent->getUri());
         $this->assertFalse($sent->hasHeader('Authorization'));
     }
 
@@ -74,7 +74,7 @@ final class ClientTest extends TestCase
 
         $sent = $this->history[0]['request'];
         $this->assertSame('POST', $sent->getMethod());
-        $this->assertSame('https://api.landeed.com/developer/document-requests', (string) $sent->getUri());
+        $this->assertSame('https://api.landeed.com/api/v1/developer/document-requests', (string) $sent->getUri());
         $this->assertSame('Bearer secret', $sent->getHeaderLine('Authorization'));
         $this->assertStringStartsWith('landeed-php/', $sent->getHeaderLine('User-Agent'));
         $body = json_decode((string) $sent->getBody(), true);

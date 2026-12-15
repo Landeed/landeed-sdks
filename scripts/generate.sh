@@ -4,7 +4,7 @@
 #   scripts/generate.sh                         # every language, from the committed schema
 #   scripts/generate.sh go php                  # only these languages
 #   scripts/generate.sh --schema URL|PATH [...] # refresh openapi.json first, e.g.
-#                                               # --schema https://api.landeed.com/developer/openapi.json
+#                                               # --schema https://api.landeed.com/api/v1/developer/openapi.json
 #
 # Each language's own <lang>/scripts/generate.sh reads openapi.json and VERSION from its folder
 # (several mount that folder into Docker, where a symlink to the root would not resolve), so
@@ -18,12 +18,11 @@ if [[ "${1:-}" == "--schema" ]]; then
   source=${2:?--schema needs a URL or a path}
   shift 2
   if [[ "$source" == http* ]]; then
-    curl -fsSL "$source" -o openapi.download.json
+    python3 scripts/fetch_schema.py "$source" openapi.json
   else
-    cp "$source" openapi.download.json
+    python3 -m json.tool --indent 2 "$source" > openapi.download.json
+    mv openapi.download.json openapi.json
   fi
-  python3 -m json.tool --indent 2 openapi.download.json > openapi.json
-  rm openapi.download.json
 fi
 
 selected=("$@")

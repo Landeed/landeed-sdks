@@ -49,7 +49,7 @@ module Landeed
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'loc' => :'Array<FieldsValue2>',
+        :'loc' => :'Array<OptionFieldsValue>',
         :'msg' => :'String',
         :'type' => :'String',
         :'input' => :'Object',

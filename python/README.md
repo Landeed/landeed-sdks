@@ -1,6 +1,6 @@
 # Landeed Python SDK
 
-The official Python client for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+The official Python client for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 ```bash
@@ -20,7 +20,7 @@ from landeed.api.records import create_document_request, get_document_request
 from landeed.models import DocumentRequestRequest, DocumentRequestRequestFields
 
 client = AuthenticatedClient(
-    base_url="https://api.landeed.com/developer",
+    base_url="https://api.landeed.com/api/v1/developer",
     token="YOUR_API_KEY",
 )
 
@@ -52,7 +52,7 @@ if request.status == "completed":
 Every endpoint module has `asyncio` and `asyncio_detailed` next to `sync` and `sync_detailed`:
 
 ```python
-async with AuthenticatedClient(base_url="https://api.landeed.com/developer", token="YOUR_API_KEY") as client:
+async with AuthenticatedClient(base_url="https://api.landeed.com/api/v1/developer", token="YOUR_API_KEY") as client:
     products = await list_products.asyncio(client=client)
 ```
 

@@ -21,7 +21,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -33,7 +35,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   ProductInput.JSON_PROPERTY_LABEL,
   ProductInput.JSON_PROPERTY_REQUIRED,
   ProductInput.JSON_PROPERTY_TYPE,
-  ProductInput.JSON_PROPERTY_FROM_LIST
+  ProductInput.JSON_PROPERTY_FROM_LIST,
+  ProductInput.JSON_PROPERTY_FILLED_BY_LIST,
+  ProductInput.JSON_PROPERTY_CHOICES
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class ProductInput {
@@ -56,6 +60,14 @@ public class ProductInput {
   public static final String JSON_PROPERTY_FROM_LIST = "from_list";
   @javax.annotation.Nullable
   private String fromList;
+
+  public static final String JSON_PROPERTY_FILLED_BY_LIST = "filled_by_list";
+  @javax.annotation.Nullable
+  private String filledByList;
+
+  public static final String JSON_PROPERTY_CHOICES = "choices";
+  @javax.annotation.Nullable
+  private List<Object> choices;
 
   public ProductInput() { 
   }
@@ -180,6 +192,62 @@ public class ProductInput {
   }
 
 
+  public ProductInput filledByList(@javax.annotation.Nullable String filledByList) {
+    this.filledByList = filledByList;
+    return this;
+  }
+
+  /**
+   * Get filledByList
+   * @return filledByList
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FILLED_BY_LIST, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public String getFilledByList() {
+    return filledByList;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FILLED_BY_LIST, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFilledByList(@javax.annotation.Nullable String filledByList) {
+    this.filledByList = filledByList;
+  }
+
+
+  public ProductInput choices(@javax.annotation.Nullable List<Object> choices) {
+    this.choices = choices;
+    return this;
+  }
+
+  public ProductInput addChoicesItem(Object choicesItem) {
+    if (this.choices == null) {
+      this.choices = new ArrayList<>();
+    }
+    this.choices.add(choicesItem);
+    return this;
+  }
+
+  /**
+   * Get choices
+   * @return choices
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CHOICES, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<Object> getChoices() {
+    return choices;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CHOICES, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setChoices(@javax.annotation.Nullable List<Object> choices) {
+    this.choices = choices;
+  }
+
+
   /**
    * Return true if this ProductInput object is equal to o.
    */
@@ -196,12 +264,14 @@ public class ProductInput {
         Objects.equals(this.label, productInput.label) &&
         Objects.equals(this.required, productInput.required) &&
         Objects.equals(this.type, productInput.type) &&
-        Objects.equals(this.fromList, productInput.fromList);
+        Objects.equals(this.fromList, productInput.fromList) &&
+        Objects.equals(this.filledByList, productInput.filledByList) &&
+        Objects.equals(this.choices, productInput.choices);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, label, required, type, fromList);
+    return Objects.hash(name, label, required, type, fromList, filledByList, choices);
   }
 
   @Override
@@ -213,6 +283,8 @@ public class ProductInput {
     sb.append("    required: ").append(toIndentedString(required)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    fromList: ").append(toIndentedString(fromList)).append("\n");
+    sb.append("    filledByList: ").append(toIndentedString(filledByList)).append("\n");
+    sb.append("    choices: ").append(toIndentedString(choices)).append("\n");
     sb.append("}");
     return sb.toString();
   }

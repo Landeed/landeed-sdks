@@ -1547,6 +1547,10 @@ pub mod types {
     ///`Option`
     #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug)]
     pub struct Option {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub fields: ::std::option::Option<
+            ::std::collections::HashMap<::std::string::String, OptionFieldsValue>,
+        >,
         pub label: ::std::string::String,
         pub value: OptionValue,
     }
@@ -1554,6 +1558,29 @@ pub mod types {
     impl Option {
         pub fn builder() -> builder::Option {
             Default::default()
+        }
+    }
+
+    ///`OptionFieldsValue`
+    #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug)]
+    #[serde(untagged)]
+    pub enum OptionFieldsValue {
+        String(::std::string::String),
+        Integer(i64),
+    }
+
+    impl ::std::fmt::Display for OptionFieldsValue {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match self {
+                Self::String(x) => x.fmt(f),
+                Self::Integer(x) => x.fmt(f),
+            }
+        }
+    }
+
+    impl ::std::convert::From<i64> for OptionFieldsValue {
+        fn from(value: i64) -> Self {
+            Self::Integer(value)
         }
     }
 
@@ -1930,6 +1957,10 @@ pub mod types {
     #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug)]
     pub struct ProductInput {
         #[serde(deserialize_with = "::std::option::Option::deserialize")]
+        pub choices: ::std::option::Option<::std::vec::Vec<ProductInputChoicesItem>>,
+        #[serde(deserialize_with = "::std::option::Option::deserialize")]
+        pub filled_by_list: ::std::option::Option<::std::string::String>,
+        #[serde(deserialize_with = "::std::option::Option::deserialize")]
         pub from_list: ::std::option::Option<::std::string::String>,
         pub label: ::std::string::String,
         pub name: ::std::string::String,
@@ -1941,6 +1972,29 @@ pub mod types {
     impl ProductInput {
         pub fn builder() -> builder::ProductInput {
             Default::default()
+        }
+    }
+
+    ///`ProductInputChoicesItem`
+    #[derive(:: serde :: Deserialize, :: serde :: Serialize, Clone, Debug)]
+    #[serde(untagged)]
+    pub enum ProductInputChoicesItem {
+        String(::std::string::String),
+        Integer(i64),
+    }
+
+    impl ::std::fmt::Display for ProductInputChoicesItem {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match self {
+                Self::String(x) => x.fmt(f),
+                Self::Integer(x) => x.fmt(f),
+            }
+        }
+    }
+
+    impl ::std::convert::From<i64> for ProductInputChoicesItem {
+        fn from(value: i64) -> Self {
+            Self::Integer(value)
         }
     }
 
@@ -4034,6 +4088,10 @@ pub mod types {
         SearchTypeCgPropertyTaxByOwnerName,
         #[serde(rename = "SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO")]
         SearchTypeAssamJamabandiByDagNo,
+        #[serde(rename = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG")]
+        SearchTypeAssamBasundharaDeedsByDag,
+        #[serde(rename = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY")]
+        SearchTypeAssamBasundharaDeedCopy,
         #[serde(rename = "BIHAR_RURAL")]
         BiharRural,
         #[serde(rename = "BIHAR_URBAN")]
@@ -4262,6 +4320,10 @@ pub mod types {
         SearchTypeDlDlrcRorByJamabandi,
         #[serde(rename = "SEARCH_TYPE_DL_DLRC_ROR_BY_OWNER_NAME")]
         SearchTypeDlDlrcRorByOwnerName,
+        #[serde(rename = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS")]
+        SearchTypeDlLdoPropertyStatus,
+        #[serde(rename = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID")]
+        SearchTypeDlLdoPropertyStatusById,
         #[serde(rename = "SEARCH_TYPE_AN_GUIDELINE_VALUES")]
         SearchTypeAnGuidelineValues,
         #[serde(rename = "SEARCH_TYPE_DN_GUIDELINE_VALUES")]
@@ -4388,6 +4450,16 @@ pub mod types {
         SearchTypeHrHsvpPlotStatus,
         #[serde(rename = "SEARCH_TYPE_HR_TCP_REGULARISED_COLONY")]
         SearchTypeHrTcpRegularisedColony,
+        #[serde(rename = "SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER")]
+        SearchTypeHrTcpCluPermissionLetter,
+        #[serde(rename = "SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY")]
+        SearchTypeHrTcpLicenceByColony,
+        #[serde(rename = "SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER")]
+        SearchTypeHrTcpLicenceByDeveloper,
+        #[serde(rename = "SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA")]
+        SearchTypeHrTcpLicenceByKhasra,
+        #[serde(rename = "SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT")]
+        SearchTypeHrTcpLicenceDocument,
         #[serde(rename = "SEARCH_TYPE_HR_HSIIDC_LAYOUT_PLAN")]
         SearchTypeHrHsiidcLayoutPlan,
         #[serde(rename = "SEARCH_TYPE_HR_DHBVN_CONNECTION_CHARGES")]
@@ -5046,6 +5118,8 @@ pub mod types {
         SearchTypeKaBbmpPropertyTaxByPid,
         #[serde(rename = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID")]
         SearchTypeKaBbmpPropertyTaxByEpid,
+        #[serde(rename = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT")]
+        SearchTypeKaBbmpPropertyTaxReceipt,
         #[serde(rename = "SEARCH_TYPE_KA_BDA_LAND_USE")]
         SearchTypeKaBdaLandUse,
         #[serde(rename = "SEARCH_TYPE_KA_FMS")]
@@ -5150,6 +5224,8 @@ pub mod types {
         SearchTypeTgApartmentPeers,
         #[serde(rename = "SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME")]
         SearchTypeTgRofrHolderByName,
+        #[serde(rename = "SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK")]
+        SearchTypeTgHmdaLandListCheck,
         #[serde(rename = "SEARCH_TYPE_TG_LAND_GROWTH")]
         SearchTypeTgLandGrowth,
         #[serde(rename = "SEARCH_TYPE_TG_FAMILY_PROPERTY")]
@@ -5416,6 +5492,12 @@ pub mod types {
                 Self::SearchTypeAssamJamabandiByDagNo => {
                     f.write_str("SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO")
                 }
+                Self::SearchTypeAssamBasundharaDeedsByDag => {
+                    f.write_str("SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG")
+                }
+                Self::SearchTypeAssamBasundharaDeedCopy => {
+                    f.write_str("SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY")
+                }
                 Self::BiharRural => f.write_str("BIHAR_RURAL"),
                 Self::BiharUrban => f.write_str("BIHAR_URBAN"),
                 Self::TamilnaduPatta => f.write_str("TAMILNADU_PATTA"),
@@ -5624,6 +5706,12 @@ pub mod types {
                 Self::SearchTypeDlDlrcRorByOwnerName => {
                     f.write_str("SEARCH_TYPE_DL_DLRC_ROR_BY_OWNER_NAME")
                 }
+                Self::SearchTypeDlLdoPropertyStatus => {
+                    f.write_str("SEARCH_TYPE_DL_LDO_PROPERTY_STATUS")
+                }
+                Self::SearchTypeDlLdoPropertyStatusById => {
+                    f.write_str("SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID")
+                }
                 Self::SearchTypeAnGuidelineValues => f.write_str("SEARCH_TYPE_AN_GUIDELINE_VALUES"),
                 Self::SearchTypeDnGuidelineValues => f.write_str("SEARCH_TYPE_DN_GUIDELINE_VALUES"),
                 Self::SearchTypeMzGuidelineValues => f.write_str("SEARCH_TYPE_MZ_GUIDELINE_VALUES"),
@@ -5780,6 +5868,21 @@ pub mod types {
                 Self::SearchTypeHrHsvpPlotStatus => f.write_str("SEARCH_TYPE_HR_HSVP_PLOT_STATUS"),
                 Self::SearchTypeHrTcpRegularisedColony => {
                     f.write_str("SEARCH_TYPE_HR_TCP_REGULARISED_COLONY")
+                }
+                Self::SearchTypeHrTcpCluPermissionLetter => {
+                    f.write_str("SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER")
+                }
+                Self::SearchTypeHrTcpLicenceByColony => {
+                    f.write_str("SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY")
+                }
+                Self::SearchTypeHrTcpLicenceByDeveloper => {
+                    f.write_str("SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER")
+                }
+                Self::SearchTypeHrTcpLicenceByKhasra => {
+                    f.write_str("SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA")
+                }
+                Self::SearchTypeHrTcpLicenceDocument => {
+                    f.write_str("SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT")
                 }
                 Self::SearchTypeHrHsiidcLayoutPlan => {
                     f.write_str("SEARCH_TYPE_HR_HSIIDC_LAYOUT_PLAN")
@@ -6524,6 +6627,9 @@ pub mod types {
                 Self::SearchTypeKaBbmpPropertyTaxByEpid => {
                     f.write_str("SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID")
                 }
+                Self::SearchTypeKaBbmpPropertyTaxReceipt => {
+                    f.write_str("SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT")
+                }
                 Self::SearchTypeKaBdaLandUse => f.write_str("SEARCH_TYPE_KA_BDA_LAND_USE"),
                 Self::SearchTypeKaFms => f.write_str("SEARCH_TYPE_KA_FMS"),
                 Self::SearchTypeKaKalaburgiPtPid => f.write_str("SEARCH_TYPE_KA_KALABURGI_PT_PID"),
@@ -6635,6 +6741,9 @@ pub mod types {
                 Self::SearchTypeTgApartmentPeers => f.write_str("SEARCH_TYPE_TG_APARTMENT_PEERS"),
                 Self::SearchTypeTgRofrHolderByName => {
                     f.write_str("SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME")
+                }
+                Self::SearchTypeTgHmdaLandListCheck => {
+                    f.write_str("SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK")
                 }
                 Self::SearchTypeTgLandGrowth => f.write_str("SEARCH_TYPE_TG_LAND_GROWTH"),
                 Self::SearchTypeTgFamilyProperty => f.write_str("SEARCH_TYPE_TG_FAMILY_PROPERTY"),
@@ -6923,6 +7032,12 @@ pub mod types {
                 "SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO" => {
                     Ok(Self::SearchTypeAssamJamabandiByDagNo)
                 }
+                "SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG" => {
+                    Ok(Self::SearchTypeAssamBasundharaDeedsByDag)
+                }
+                "SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY" => {
+                    Ok(Self::SearchTypeAssamBasundharaDeedCopy)
+                }
                 "BIHAR_RURAL" => Ok(Self::BiharRural),
                 "BIHAR_URBAN" => Ok(Self::BiharUrban),
                 "TAMILNADU_PATTA" => Ok(Self::TamilnaduPatta),
@@ -7093,6 +7208,10 @@ pub mod types {
                 "SEARCH_TYPE_DL_DLRC_ROR_BY_KHASRA" => Ok(Self::SearchTypeDlDlrcRorByKhasra),
                 "SEARCH_TYPE_DL_DLRC_ROR_BY_JAMABANDI" => Ok(Self::SearchTypeDlDlrcRorByJamabandi),
                 "SEARCH_TYPE_DL_DLRC_ROR_BY_OWNER_NAME" => Ok(Self::SearchTypeDlDlrcRorByOwnerName),
+                "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS" => Ok(Self::SearchTypeDlLdoPropertyStatus),
+                "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID" => {
+                    Ok(Self::SearchTypeDlLdoPropertyStatusById)
+                }
                 "SEARCH_TYPE_AN_GUIDELINE_VALUES" => Ok(Self::SearchTypeAnGuidelineValues),
                 "SEARCH_TYPE_DN_GUIDELINE_VALUES" => Ok(Self::SearchTypeDnGuidelineValues),
                 "SEARCH_TYPE_MZ_GUIDELINE_VALUES" => Ok(Self::SearchTypeMzGuidelineValues),
@@ -7218,6 +7337,15 @@ pub mod types {
                 "SEARCH_TYPE_HR_TCP_REGULARISED_COLONY" => {
                     Ok(Self::SearchTypeHrTcpRegularisedColony)
                 }
+                "SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER" => {
+                    Ok(Self::SearchTypeHrTcpCluPermissionLetter)
+                }
+                "SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY" => Ok(Self::SearchTypeHrTcpLicenceByColony),
+                "SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER" => {
+                    Ok(Self::SearchTypeHrTcpLicenceByDeveloper)
+                }
+                "SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA" => Ok(Self::SearchTypeHrTcpLicenceByKhasra),
+                "SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT" => Ok(Self::SearchTypeHrTcpLicenceDocument),
                 "SEARCH_TYPE_HR_HSIIDC_LAYOUT_PLAN" => Ok(Self::SearchTypeHrHsiidcLayoutPlan),
                 "SEARCH_TYPE_HR_DHBVN_CONNECTION_CHARGES" => {
                     Ok(Self::SearchTypeHrDhbvnConnectionCharges)
@@ -7797,6 +7925,9 @@ pub mod types {
                 "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID" => {
                     Ok(Self::SearchTypeKaBbmpPropertyTaxByEpid)
                 }
+                "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT" => {
+                    Ok(Self::SearchTypeKaBbmpPropertyTaxReceipt)
+                }
                 "SEARCH_TYPE_KA_BDA_LAND_USE" => Ok(Self::SearchTypeKaBdaLandUse),
                 "SEARCH_TYPE_KA_FMS" => Ok(Self::SearchTypeKaFms),
                 "SEARCH_TYPE_KA_KALABURGI_PT_PID" => Ok(Self::SearchTypeKaKalaburgiPtPid),
@@ -7879,6 +8010,7 @@ pub mod types {
                 "SEARCH_TYPE_TG_APARTMENT_JUDGE" => Ok(Self::SearchTypeTgApartmentJudge),
                 "SEARCH_TYPE_TG_APARTMENT_PEERS" => Ok(Self::SearchTypeTgApartmentPeers),
                 "SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME" => Ok(Self::SearchTypeTgRofrHolderByName),
+                "SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK" => Ok(Self::SearchTypeTgHmdaLandListCheck),
                 "SEARCH_TYPE_TG_LAND_GROWTH" => Ok(Self::SearchTypeTgLandGrowth),
                 "SEARCH_TYPE_TG_FAMILY_PROPERTY" => Ok(Self::SearchTypeTgFamilyProperty),
                 "SEARCH_TYPE_TG_BHUBHARATI_PARCEL_OWNER" => {
@@ -12516,6 +12648,12 @@ pub mod types {
 
         #[derive(Clone, Debug)]
         pub struct Option {
+            fields: ::std::result::Result<
+                ::std::option::Option<
+                    ::std::collections::HashMap<::std::string::String, super::OptionFieldsValue>,
+                >,
+                ::std::string::String,
+            >,
             label: ::std::result::Result<::std::string::String, ::std::string::String>,
             value: ::std::result::Result<super::OptionValue, ::std::string::String>,
         }
@@ -12523,6 +12661,7 @@ pub mod types {
         impl ::std::default::Default for Option {
             fn default() -> Self {
                 Self {
+                    fields: Ok(Default::default()),
                     label: Err("no value supplied for label".to_string()),
                     value: Err("no value supplied for value".to_string()),
                 }
@@ -12530,6 +12669,23 @@ pub mod types {
         }
 
         impl Option {
+            pub fn fields<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<
+                        ::std::collections::HashMap<
+                            ::std::string::String,
+                            super::OptionFieldsValue,
+                        >,
+                    >,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.fields = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for fields: {e}"));
+                self
+            }
             pub fn label<T>(mut self, value: T) -> Self
             where
                 T: ::std::convert::TryInto<::std::string::String>,
@@ -12558,6 +12714,7 @@ pub mod types {
                 value: Option,
             ) -> ::std::result::Result<Self, super::error::ConversionError> {
                 Ok(Self {
+                    fields: value.fields?,
                     label: value.label?,
                     value: value.value?,
                 })
@@ -12567,6 +12724,7 @@ pub mod types {
         impl ::std::convert::From<super::Option> for Option {
             fn from(value: super::Option) -> Self {
                 Self {
+                    fields: Ok(value.fields),
                     label: Ok(value.label),
                     value: Ok(value.value),
                 }
@@ -13539,6 +13697,14 @@ pub mod types {
 
         #[derive(Clone, Debug)]
         pub struct ProductInput {
+            choices: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<super::ProductInputChoicesItem>>,
+                ::std::string::String,
+            >,
+            filled_by_list: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
             from_list: ::std::result::Result<
                 ::std::option::Option<::std::string::String>,
                 ::std::string::String,
@@ -13552,6 +13718,8 @@ pub mod types {
         impl ::std::default::Default for ProductInput {
             fn default() -> Self {
                 Self {
+                    choices: Err("no value supplied for choices".to_string()),
+                    filled_by_list: Err("no value supplied for filled_by_list".to_string()),
                     from_list: Err("no value supplied for from_list".to_string()),
                     label: Err("no value supplied for label".to_string()),
                     name: Err("no value supplied for name".to_string()),
@@ -13562,6 +13730,28 @@ pub mod types {
         }
 
         impl ProductInput {
+            pub fn choices<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<super::ProductInputChoicesItem>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.choices = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for choices: {e}"));
+                self
+            }
+            pub fn filled_by_list<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.filled_by_list = value.try_into().map_err(|e| {
+                    format!("error converting supplied value for filled_by_list: {e}")
+                });
+                self
+            }
             pub fn from_list<T>(mut self, value: T) -> Self
             where
                 T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
@@ -13620,6 +13810,8 @@ pub mod types {
                 value: ProductInput,
             ) -> ::std::result::Result<Self, super::error::ConversionError> {
                 Ok(Self {
+                    choices: value.choices?,
+                    filled_by_list: value.filled_by_list?,
                     from_list: value.from_list?,
                     label: value.label?,
                     name: value.name?,
@@ -13632,6 +13824,8 @@ pub mod types {
         impl ::std::convert::From<super::ProductInput> for ProductInput {
             fn from(value: super::ProductInput) -> Self {
                 Self {
+                    choices: Ok(value.choices),
+                    filled_by_list: Ok(value.filled_by_list),
                     from_list: Ok(value.from_list),
                     label: Ok(value.label),
                     name: Ok(value.name),

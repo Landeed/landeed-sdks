@@ -93,14 +93,14 @@ class Configuration
      *
      * @var string
      */
-    protected $host = 'https://api.landeed.com/developer';
+    protected $host = 'https://api.landeed.com/api/v1/developer';
 
     /**
      * User agent of the HTTP request, set to "OpenAPI-Generator/{version}/PHP" by default
      *
      * @var string
      */
-    protected $userAgent = 'landeed-php/1.0.0-alpha.1';
+    protected $userAgent = 'landeed-php/1.0.0-alpha.2';
 
     /**
      * Debug switch (default set to false)
@@ -490,7 +490,7 @@ class Configuration
         $report .= '    OS: ' . php_uname() . PHP_EOL;
         $report .= '    PHP Version: ' . PHP_VERSION . PHP_EOL;
         $report .= '    The version of the OpenAPI document: 1' . PHP_EOL;
-        $report .= '    SDK Package Version: 1.0.0-alpha.1' . PHP_EOL;
+        $report .= '    SDK Package Version: 1.0.0-alpha.2' . PHP_EOL;
         $report .= '    Temp Folder Path: ' . self::getDefaultConfiguration()->getTempFolderPath() . PHP_EOL;
 
         return $report;
@@ -530,7 +530,7 @@ class Configuration
     {
         return [
             [
-                "url" => "https://api.landeed.com/developer",
+                "url" => "https://api.landeed.com/api/v1/developer",
                 "description" => "No description provided",
             ]
         ];

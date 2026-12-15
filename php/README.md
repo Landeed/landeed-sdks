@@ -1,6 +1,6 @@
 # Landeed PHP SDK
 
-The official PHP client for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+The official PHP client for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 ```bash
@@ -82,7 +82,7 @@ $session = (new AuthApi($http, (new Configuration())->setAccessToken($sent->getT
 $account = new AccountApi($http, (new Configuration())->setAccessToken($session->getToken()));
 ```
 
-To point the client somewhere other than `https://api.landeed.com/developer`, call
+To point the client somewhere other than `https://api.landeed.com/api/v1/developer`, call
 `$config->setHost(...)`.
 
 ## Errors

@@ -1,6 +1,6 @@
 # Landeed SDKs
 
-Official client libraries for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+Official client libraries for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 | Language | Install | Docs |

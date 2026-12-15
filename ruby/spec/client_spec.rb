@@ -1,7 +1,7 @@
 require "json"
 
 RSpec.describe "Landeed client" do
-  base = "https://api.landeed.com/developer"
+  base = "https://api.landeed.com/api/v1/developer"
 
   document_request = {
     "search_log_uuid" => "5b0e7f0c-0d8a-4a43-9a51-7f6f0b9c2a11",

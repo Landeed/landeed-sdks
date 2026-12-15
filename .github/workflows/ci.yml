@@ -185,14 +185,14 @@ jobs:
           import { listProducts } from '@landeed/sdk';
           import { createClient } from '@landeed/sdk/client';
           const fetch = createRequire(import.meta.url)('./fetch.js');
-          const { data } = await listProducts({ client: createClient({ baseUrl: 'https://api.landeed.com/developer', auth: 'k', fetch }), throwOnError: true });
+          const { data } = await listProducts({ client: createClient({ baseUrl: 'https://api.landeed.com/api/v1/developer', auth: 'k', fetch }), throwOnError: true });
           if (data.products.length !== 0) throw new Error('unexpected body');
           console.log('ESM ok');
           JS
           cat > cjs.cjs <<'JS'
           const { listProducts } = require('@landeed/sdk');
           const { createClient } = require('@landeed/sdk/client');
-          listProducts({ client: createClient({ baseUrl: 'https://api.landeed.com/developer', auth: 'k', fetch: require('./fetch.js') }), throwOnError: true })
+          listProducts({ client: createClient({ baseUrl: 'https://api.landeed.com/api/v1/developer', auth: 'k', fetch: require('./fetch.js') }), throwOnError: true })
             .then(({ data }) => { if (data.products.length !== 0) throw new Error('unexpected body'); console.log('CJS ok'); })
             .catch((error) => { console.error(error); process.exit(1); });
           JS

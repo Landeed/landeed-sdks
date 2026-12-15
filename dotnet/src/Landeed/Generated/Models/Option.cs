@@ -12,6 +12,14 @@ namespace Landeed.Models
     public partial class Option : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The fields property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Landeed.Models.Option_fields? Fields { get; set; }
+#nullable restore
+#else
+        public global::Landeed.Models.Option_fields Fields { get; set; }
+#endif
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,6 +54,7 @@ namespace Landeed.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "fields", n => { Fields = n.GetObjectValue<global::Landeed.Models.Option_fields>(global::Landeed.Models.Option_fields.CreateFromDiscriminatorValue); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetObjectValue<global::Landeed.Models.Option.Option_value>(global::Landeed.Models.Option.Option_value.CreateFromDiscriminatorValue); } },
             };
@@ -57,6 +66,7 @@ namespace Landeed.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Landeed.Models.Option_fields>("fields", Fields);
             writer.WriteStringValue("label", Label);
             writer.WriteObjectValue<global::Landeed.Models.Option.Option_value>("value", Value);
         }

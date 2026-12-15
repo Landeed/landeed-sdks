@@ -24,7 +24,7 @@ public class ClientTests
         Assert.Empty(products.ProductsProp!);
         var sent = Assert.Single(handler.Requests);
         Assert.Equal(HttpMethod.Get, sent.Method);
-        Assert.Equal("https://api.landeed.com/developer/products?state=Karnataka", sent.Uri.ToString());
+        Assert.Equal("https://api.landeed.com/api/v1/developer/products?state=Karnataka", sent.Uri.ToString());
         Assert.Null(sent.Authorization);
     }
 
@@ -46,7 +46,7 @@ public class ClientTests
 
         var sent = Assert.Single(handler.Requests);
         Assert.Equal(HttpMethod.Post, sent.Method);
-        Assert.Equal("https://api.landeed.com/developer/document-requests", sent.Uri.ToString());
+        Assert.Equal("https://api.landeed.com/api/v1/developer/document-requests", sent.Uri.ToString());
         Assert.Equal("Bearer secret", sent.Authorization);
         using var body = JsonDocument.Parse(sent.Body!);
         Assert.Equal("PRODUCT_CODE", body.RootElement.GetProperty("product").GetString());

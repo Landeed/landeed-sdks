@@ -19,11 +19,14 @@ module Landeed
 
     attr_accessor :label
 
+    attr_accessor :fields
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'value' => :'value',
-        :'label' => :'label'
+        :'label' => :'label',
+        :'fields' => :'fields'
       }
     end
 
@@ -41,13 +44,15 @@ module Landeed
     def self.openapi_types
       {
         :'value' => :'Value',
-        :'label' => :'String'
+        :'label' => :'String',
+        :'fields' => :'Hash<String, OptionFieldsValue>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'fields'
       ])
     end
 
@@ -87,6 +92,12 @@ module Landeed
         self.label = attributes[:'label']
       else
         self.label = nil
+      end
+
+      if attributes.key?(:'fields')
+        if (value = attributes[:'fields']).is_a?(Hash)
+          self.fields = value
+        end
       end
     end
 
@@ -141,7 +152,8 @@ module Landeed
       return true if self.equal?(o)
       self.class == o.class &&
           value == o.value &&
-          label == o.label
+          label == o.label &&
+          fields == o.fields
     end
 
     # @see the `==` method
@@ -153,7 +165,7 @@ module Landeed
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [value, label].hash
+      [value, label, fields].hash
     end
 
     # Builds the object from hash
