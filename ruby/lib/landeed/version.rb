@@ -11,5 +11,5 @@ Generator version: 7.28.0
 =end
 
 module Landeed
-  VERSION = '1.0.0.alpha.1'
+  VERSION = '1.0.0.alpha.2'
 end

@@ -156,6 +156,14 @@ namespace Landeed.Models
         #pragma warning disable CS1591
         SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO,
         #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY,
+        #pragma warning restore CS1591
         [EnumMember(Value = "BIHAR_RURAL")]
         #pragma warning disable CS1591
         BIHAR_RURAL,
@@ -612,6 +620,14 @@ namespace Landeed.Models
         #pragma warning disable CS1591
         SEARCH_TYPE_DL_DLRC_ROR_BY_OWNER_NAME,
         #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_DL_LDO_PROPERTY_STATUS,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID,
+        #pragma warning restore CS1591
         [EnumMember(Value = "SEARCH_TYPE_AN_GUIDELINE_VALUES")]
         #pragma warning disable CS1591
         SEARCH_TYPE_AN_GUIDELINE_VALUES,
@@ -863,6 +879,26 @@ namespace Landeed.Models
         [EnumMember(Value = "SEARCH_TYPE_HR_TCP_REGULARISED_COLONY")]
         #pragma warning disable CS1591
         SEARCH_TYPE_HR_TCP_REGULARISED_COLONY,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT,
         #pragma warning restore CS1591
         [EnumMember(Value = "SEARCH_TYPE_HR_HSIIDC_LAYOUT_PLAN")]
         #pragma warning disable CS1591
@@ -2180,6 +2216,10 @@ namespace Landeed.Models
         #pragma warning disable CS1591
         SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID,
         #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT,
+        #pragma warning restore CS1591
         [EnumMember(Value = "SEARCH_TYPE_KA_BDA_LAND_USE")]
         #pragma warning disable CS1591
         SEARCH_TYPE_KA_BDA_LAND_USE,
@@ -2387,6 +2427,10 @@ namespace Landeed.Models
         [EnumMember(Value = "SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME")]
         #pragma warning disable CS1591
         SEARCH_TYPE_TG_ROFR_HOLDER_BY_NAME,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK")]
+        #pragma warning disable CS1591
+        SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK,
         #pragma warning restore CS1591
         [EnumMember(Value = "SEARCH_TYPE_TG_LAND_GROWTH")]
         #pragma warning disable CS1591

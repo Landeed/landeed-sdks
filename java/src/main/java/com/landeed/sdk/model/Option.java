@@ -22,6 +22,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -30,7 +32,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  */
 @JsonPropertyOrder({
   Option.JSON_PROPERTY_VALUE,
-  Option.JSON_PROPERTY_LABEL
+  Option.JSON_PROPERTY_LABEL,
+  Option.JSON_PROPERTY_FIELDS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Option {
@@ -41,6 +44,10 @@ public class Option {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull
   private String label;
+
+  public static final String JSON_PROPERTY_FIELDS = "fields";
+  @javax.annotation.Nullable
+  private Map<String, Object> fields;
 
   public Option() { 
   }
@@ -93,6 +100,38 @@ public class Option {
   }
 
 
+  public Option fields(@javax.annotation.Nullable Map<String, Object> fields) {
+    this.fields = fields;
+    return this;
+  }
+
+  public Option putFieldsItem(String key, Object fieldsItem) {
+    if (this.fields == null) {
+      this.fields = new HashMap<>();
+    }
+    this.fields.put(key, fieldsItem);
+    return this;
+  }
+
+  /**
+   * Get fields
+   * @return fields
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, Object> getFields() {
+    return fields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFields(@javax.annotation.Nullable Map<String, Object> fields) {
+    this.fields = fields;
+  }
+
+
   /**
    * Return true if this Option object is equal to o.
    */
@@ -106,12 +145,13 @@ public class Option {
     }
     Option option = (Option) o;
     return Objects.equals(this.value, option.value) &&
-        Objects.equals(this.label, option.label);
+        Objects.equals(this.label, option.label) &&
+        Objects.equals(this.fields, option.fields);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, label);
+    return Objects.hash(value, label, fields);
   }
 
   @Override
@@ -120,6 +160,7 @@ public class Option {
     sb.append("class Option {\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
+    sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("}");
     return sb.toString();
   }

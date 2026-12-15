@@ -105,7 +105,7 @@ namespace Landeed
             ApiClientBuilder.RegisterDefaultDeserializer<FormParseNodeFactory>();
             if (string.IsNullOrEmpty(RequestAdapter.BaseUrl))
             {
-                RequestAdapter.BaseUrl = "https://api.landeed.com/developer";
+                RequestAdapter.BaseUrl = "https://api.landeed.com/api/v1/developer";
             }
             PathParameters.TryAdd("baseurl", RequestAdapter.BaseUrl);
         }

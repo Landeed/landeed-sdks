@@ -1,6 +1,6 @@
 [package]
 name = "landeed"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 edition = "2021"
 rust-version = "1.88"
 description = "Rust client for the Landeed Developer API: Indian land records, encumbrance certificates and property documents."
@@ -8,7 +8,7 @@ license = "MIT"
 authors = ["Landeed"]
 readme = "README.md"
 homepage = "https://landeed.com"
-documentation = "https://api.landeed.com/developer/docs"
+documentation = "https://web.landeed.com/developers/docs"
 repository = "https://github.com/Landeed/landeed-sdks"
 keywords = ["landeed", "land-records", "india", "property", "sdk"]
 categories = ["api-bindings", "web-programming::http-client"]

@@ -1,6 +1,6 @@
 [project]
 name = "landeed"
-version = "1.0.0a1"
+version = "1.0.0a2"
 description = "Python client for the Landeed Developer API: Indian land records, encumbrance certificates and property documents."
 readme = "README.md"
 license = "MIT"
@@ -29,7 +29,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://landeed.com"
-Documentation = "https://api.landeed.com/developer/docs"
+Documentation = "https://web.landeed.com/developers/docs"
 Source = "https://github.com/Landeed/landeed-sdks/tree/main/python"
 Changelog = "https://github.com/Landeed/landeed-sdks/releases"
 

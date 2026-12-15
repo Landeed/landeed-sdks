@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { createDocumentRequest, listProducts } from '@landeed/sdk';
 import { createClient } from '@landeed/sdk/client';
 
-const BASE = 'https://api.landeed.com/developer';
+const BASE = 'https://api.landeed.com/api/v1/developer';
 
 const DOCUMENT_REQUEST = {
   search_log_uuid: '5b0e7f0c-0d8a-4a43-9a51-7f6f0b9c2a11',

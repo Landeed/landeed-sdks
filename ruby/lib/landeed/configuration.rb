@@ -158,7 +158,7 @@ module Landeed
     def initialize
       @scheme = 'https'
       @host = 'api.landeed.com'
-      @base_path = '/developer'
+      @base_path = '/api/v1/developer'
       @server_index = nil
       @server_operation_index = {}
       @server_variables = {}
@@ -269,7 +269,7 @@ module Landeed
     def server_settings
       [
         {
-          url: "https://api.landeed.com/developer",
+          url: "https://api.landeed.com/api/v1/developer",
           description: "No description provided",
         }
       ]

@@ -15,7 +15,7 @@ namespace Landeed
     public static class LandeedClientFactory
     {
         /// <summary>The production API's base URL.</summary>
-        public const string DefaultBaseUrl = "https://api.landeed.com/developer";
+        public const string DefaultBaseUrl = "https://api.landeed.com/api/v1/developer";
 
         /// <summary>
         /// Creates a client that sends <paramref name="token"/> as <c>Authorization: Bearer</c> on every

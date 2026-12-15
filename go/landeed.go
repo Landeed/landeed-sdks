@@ -8,7 +8,7 @@ import (
 )
 
 // DefaultBaseURL is the Landeed Developer API's production address.
-const DefaultBaseURL = "https://api.landeed.com/developer"
+const DefaultBaseURL = "https://api.landeed.com/api/v1/developer"
 
 // New returns a client for the Landeed Developer API at DefaultBaseURL that sends token
 // as a bearer token: an API key for the records endpoints, or a session token for the account

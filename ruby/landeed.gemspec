@@ -12,7 +12,7 @@ Gem::Specification.new do |s|
   s.required_ruby_version = ">= 3.1"
   s.metadata = {
     "homepage_uri" => "https://landeed.com",
-    "documentation_uri" => "https://api.landeed.com/developer/docs",
+    "documentation_uri" => "https://web.landeed.com/developers/docs",
     "source_code_uri" => "https://github.com/Landeed/landeed-sdks/tree/main/ruby",
     "changelog_uri" => "https://github.com/Landeed/landeed-sdks/releases",
     "bug_tracker_uri" => "https://github.com/Landeed/landeed-sdks/issues",

@@ -1,6 +1,6 @@
 # Landeed Java SDK
 
-The official Java client for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+The official Java client for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 Maven:
@@ -41,7 +41,7 @@ import java.util.Map;
 
 public class QuickStart {
   public static void main(String[] args) throws ApiException {
-    // Talks to https://api.landeed.com/developer.
+    // Talks to https://api.landeed.com/api/v1/developer.
     ApiClient client = new ApiClient()
         .setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR_API_KEY"));
     CatalogueApi catalogue = new CatalogueApi(client);

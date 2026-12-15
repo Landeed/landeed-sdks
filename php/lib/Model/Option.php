@@ -58,7 +58,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'value' => 'mixed',
-        'label' => 'string'
+        'label' => 'string',
+        'fields' => 'array<string,mixed>'
     ];
 
     /**
@@ -70,7 +71,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'value' => null,
-        'label' => null
+        'label' => null,
+        'fields' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'value' => true,
-        'label' => false
+        'label' => false,
+        'fields' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'value' => 'value',
-        'label' => 'label'
+        'label' => 'label',
+        'fields' => 'fields'
     ];
 
     /**
@@ -180,7 +184,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'value' => 'setValue',
-        'label' => 'setLabel'
+        'label' => 'setLabel',
+        'fields' => 'setFields'
     ];
 
     /**
@@ -190,7 +195,8 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'value' => 'getValue',
-        'label' => 'getLabel'
+        'label' => 'getLabel',
+        'fields' => 'getFields'
     ];
 
     /**
@@ -252,6 +258,7 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('value', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('fields', $data ?? [], null);
     }
 
     /**
@@ -359,6 +366,40 @@ class Option implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets fields
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getFields()
+    {
+        return $this->container['fields'];
+    }
+
+    /**
+     * Sets fields
+     *
+     * @param array<string,mixed>|null $fields fields
+     *
+     * @return self
+     */
+    public function setFields($fields)
+    {
+        if (is_null($fields)) {
+            array_push($this->openAPINullablesSetToNull, 'fields');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('fields', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['fields'] = $fields;
 
         return $this;
     }

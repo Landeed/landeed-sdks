@@ -44,6 +44,7 @@ from .needs_choice import NeedsChoice
 from .new_key import NewKey
 from .new_key_request import NewKeyRequest
 from .option import Option
+from .option_fields_type_0 import OptionFieldsType0
 from .options import Options
 from .outcomes import Outcomes
 from .plan_category import PlanCategory
@@ -139,6 +140,7 @@ __all__ = (
     "NewKey",
     "NewKeyRequest",
     "Option",
+    "OptionFieldsType0",
     "Options",
     "Outcomes",
     "PlanCategory",

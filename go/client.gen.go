@@ -487,6 +487,8 @@ const (
 	SearchTypeSEARCHTYPEAPRSRMAPS                                 SearchType = "SEARCH_TYPE_AP_RSR_MAPS"
 	SearchTypeSEARCHTYPEAPSWARNAPANCHAYATPROPERTYTAX              SearchType = "SEARCH_TYPE_AP_SWARNA_PANCHAYAT_PROPERTY_TAX"
 	SearchTypeSEARCHTYPEASBHUNAKSHAPLOTDETAILS                    SearchType = "SEARCH_TYPE_AS_BHUNAKSHA_PLOT_DETAILS"
+	SearchTypeSEARCHTYPEASSAMBASUNDHARADEEDCOPY                   SearchType = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEED_COPY"
+	SearchTypeSEARCHTYPEASSAMBASUNDHARADEEDSBYDAG                 SearchType = "SEARCH_TYPE_ASSAM_BASUNDHARA_DEEDS_BY_DAG"
 	SearchTypeSEARCHTYPEASSAMJAMABANDIBYDAGNO                     SearchType = "SEARCH_TYPE_ASSAM_JAMABANDI_BY_DAG_NO"
 	SearchTypeSEARCHTYPEBHBHUNAKSHAMAP                            SearchType = "SEARCH_TYPE_BH_BHUNAKSHA_MAP"
 	SearchTypeSEARCHTYPEBHDEEDSEARCHBYPARTYNAME                   SearchType = "SEARCH_TYPE_BH_DEED_SEARCH_BY_PARTY_NAME"
@@ -539,6 +541,8 @@ const (
 	SearchTypeSEARCHTYPEDLDORISDISPUTE                            SearchType = "SEARCH_TYPE_DL_DORIS_DISPUTE"
 	SearchTypeSEARCHTYPEDLDORISDISPUTEBYPROPERTYADDRESS           SearchType = "SEARCH_TYPE_DL_DORIS_DISPUTE_BY_PROPERTY_ADDRESS"
 	SearchTypeSEARCHTYPEDLGUIDELINEVALUES                         SearchType = "SEARCH_TYPE_DL_GUIDELINE_VALUES"
+	SearchTypeSEARCHTYPEDLLDOPROPERTYSTATUS                       SearchType = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS"
+	SearchTypeSEARCHTYPEDLLDOPROPERTYSTATUSBYID                   SearchType = "SEARCH_TYPE_DL_LDO_PROPERTY_STATUS_BY_ID"
 	SearchTypeSEARCHTYPEDLMCDPROPERTYDETAILSBYADDRESS             SearchType = "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_ADDRESS"
 	SearchTypeSEARCHTYPEDLMCDPROPERTYDETAILSBYMOBILE              SearchType = "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_MOBILE"
 	SearchTypeSEARCHTYPEDLMCDPROPERTYDETAILSBYOWNERNAME           SearchType = "SEARCH_TYPE_DL_MCD_PROPERTY_DETAILS_BY_OWNER_NAME"
@@ -623,6 +627,11 @@ const (
 	SearchTypeSEARCHTYPEHRSURVEYMAP                               SearchType = "SEARCH_TYPE_HR_SURVEY_MAP"
 	SearchTypeSEARCHTYPEHRSVAMITVAPROPERTYBYOWNERNAME             SearchType = "SEARCH_TYPE_HR_SVAMITVA_PROPERTY_BY_OWNER_NAME"
 	SearchTypeSEARCHTYPEHRSVAMITVAPROPERTYRECORD                  SearchType = "SEARCH_TYPE_HR_SVAMITVA_PROPERTY_RECORD"
+	SearchTypeSEARCHTYPEHRTCPCLUPERMISSIONLETTER                  SearchType = "SEARCH_TYPE_HR_TCP_CLU_PERMISSION_LETTER"
+	SearchTypeSEARCHTYPEHRTCPLICENCEBYCOLONY                      SearchType = "SEARCH_TYPE_HR_TCP_LICENCE_BY_COLONY"
+	SearchTypeSEARCHTYPEHRTCPLICENCEBYDEVELOPER                   SearchType = "SEARCH_TYPE_HR_TCP_LICENCE_BY_DEVELOPER"
+	SearchTypeSEARCHTYPEHRTCPLICENCEBYKHASRA                      SearchType = "SEARCH_TYPE_HR_TCP_LICENCE_BY_KHASRA"
+	SearchTypeSEARCHTYPEHRTCPLICENCEDOCUMENT                      SearchType = "SEARCH_TYPE_HR_TCP_LICENCE_DOCUMENT"
 	SearchTypeSEARCHTYPEHRTCPREGULARISEDCOLONY                    SearchType = "SEARCH_TYPE_HR_TCP_REGULARISED_COLONY"
 	SearchTypeSEARCHTYPEHRULBPROPERTYBYOWNERNAME                  SearchType = "SEARCH_TYPE_HR_ULB_PROPERTY_BY_OWNER_NAME"
 	SearchTypeSEARCHTYPEHRULBPROPERTYTAXBILL                      SearchType = "SEARCH_TYPE_HR_ULB_PROPERTY_TAX_BILL"
@@ -655,6 +664,7 @@ const (
 	SearchTypeSEARCHTYPEKABBMPPROPERTYTAX                         SearchType = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX"
 	SearchTypeSEARCHTYPEKABBMPPROPERTYTAXBYEPID                   SearchType = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_EPID"
 	SearchTypeSEARCHTYPEKABBMPPROPERTYTAXBYPID                    SearchType = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_BY_PID"
+	SearchTypeSEARCHTYPEKABBMPPROPERTYTAXRECEIPT                  SearchType = "SEARCH_TYPE_KA_BBMP_PROPERTY_TAX_RECEIPT"
 	SearchTypeSEARCHTYPEKABBMPRECENTAPPROVALS                     SearchType = "SEARCH_TYPE_KA_BBMP_RECENT_APPROVALS"
 	SearchTypeSEARCHTYPEKABBMPRECENTSHORTFALL                     SearchType = "SEARCH_TYPE_KA_BBMP_RECENT_SHORTFALL"
 	SearchTypeSEARCHTYPEKABBMPSHORTFALLDOCS                       SearchType = "SEARCH_TYPE_KA_BBMP_SHORTFALL_DOCS"
@@ -898,6 +908,7 @@ const (
 	SearchTypeSEARCHTYPETGGHMCPTINBYDOORNO                        SearchType = "SEARCH_TYPE_TG_GHMC_PTIN_BY_DOOR_NO"
 	SearchTypeSEARCHTYPETGGHMCTDR                                 SearchType = "SEARCH_TYPE_TG_GHMC_TDR"
 	SearchTypeSEARCHTYPETGHMDALANDINFOV3                          SearchType = "SEARCH_TYPE_TG_HMDA_LAND_INFO_V3"
+	SearchTypeSEARCHTYPETGHMDALANDLISTCHECK                       SearchType = "SEARCH_TYPE_TG_HMDA_LAND_LIST_CHECK"
 	SearchTypeSEARCHTYPETGIGRSREGISTRATIONS                       SearchType = "SEARCH_TYPE_TG_IGRS_REGISTRATIONS"
 	SearchTypeSEARCHTYPETGLANDGROWTH                              SearchType = "SEARCH_TYPE_TG_LAND_GROWTH"
 	SearchTypeSEARCHTYPETGNPDCLBILL                               SearchType = "SEARCH_TYPE_TG_NPDCL_BILL"
@@ -1301,6 +1312,10 @@ func (e SearchType) Valid() bool {
 		return true
 	case SearchTypeSEARCHTYPEASBHUNAKSHAPLOTDETAILS:
 		return true
+	case SearchTypeSEARCHTYPEASSAMBASUNDHARADEEDCOPY:
+		return true
+	case SearchTypeSEARCHTYPEASSAMBASUNDHARADEEDSBYDAG:
+		return true
 	case SearchTypeSEARCHTYPEASSAMJAMABANDIBYDAGNO:
 		return true
 	case SearchTypeSEARCHTYPEBHBHUNAKSHAMAP:
@@ -1404,6 +1419,10 @@ func (e SearchType) Valid() bool {
 	case SearchTypeSEARCHTYPEDLDORISDISPUTEBYPROPERTYADDRESS:
 		return true
 	case SearchTypeSEARCHTYPEDLGUIDELINEVALUES:
+		return true
+	case SearchTypeSEARCHTYPEDLLDOPROPERTYSTATUS:
+		return true
+	case SearchTypeSEARCHTYPEDLLDOPROPERTYSTATUSBYID:
 		return true
 	case SearchTypeSEARCHTYPEDLMCDPROPERTYDETAILSBYADDRESS:
 		return true
@@ -1573,6 +1592,16 @@ func (e SearchType) Valid() bool {
 		return true
 	case SearchTypeSEARCHTYPEHRSVAMITVAPROPERTYRECORD:
 		return true
+	case SearchTypeSEARCHTYPEHRTCPCLUPERMISSIONLETTER:
+		return true
+	case SearchTypeSEARCHTYPEHRTCPLICENCEBYCOLONY:
+		return true
+	case SearchTypeSEARCHTYPEHRTCPLICENCEBYDEVELOPER:
+		return true
+	case SearchTypeSEARCHTYPEHRTCPLICENCEBYKHASRA:
+		return true
+	case SearchTypeSEARCHTYPEHRTCPLICENCEDOCUMENT:
+		return true
 	case SearchTypeSEARCHTYPEHRTCPREGULARISEDCOLONY:
 		return true
 	case SearchTypeSEARCHTYPEHRULBPROPERTYBYOWNERNAME:
@@ -1636,6 +1665,8 @@ func (e SearchType) Valid() bool {
 	case SearchTypeSEARCHTYPEKABBMPPROPERTYTAXBYEPID:
 		return true
 	case SearchTypeSEARCHTYPEKABBMPPROPERTYTAXBYPID:
+		return true
+	case SearchTypeSEARCHTYPEKABBMPPROPERTYTAXRECEIPT:
 		return true
 	case SearchTypeSEARCHTYPEKABBMPRECENTAPPROVALS:
 		return true
@@ -2122,6 +2153,8 @@ func (e SearchType) Valid() bool {
 	case SearchTypeSEARCHTYPETGGHMCTDR:
 		return true
 	case SearchTypeSEARCHTYPETGHMDALANDINFOV3:
+		return true
+	case SearchTypeSEARCHTYPETGHMDALANDLISTCHECK:
 		return true
 	case SearchTypeSEARCHTYPETGIGRSREGISTRATIONS:
 		return true
@@ -2896,8 +2929,20 @@ type NewKeyRequest struct {
 
 // Option defines model for Option.
 type Option struct {
-	Label string       `json:"label"`
-	Value Option_Value `json:"value"`
+	Fields *map[string]Option_Fields_AdditionalProperties `json:"fields,omitempty"`
+	Label  string                                         `json:"label"`
+	Value  Option_Value                                   `json:"value"`
+}
+
+// OptionFields0 defines model for Option.Fields.0.
+type OptionFields0 = string
+
+// OptionFields1 defines model for Option.Fields.1.
+type OptionFields1 = int
+
+// Option_Fields_AdditionalProperties defines model for Option.fields.AdditionalProperties.
+type Option_Fields_AdditionalProperties struct {
+	union json.RawMessage
 }
 
 // OptionValue0 defines model for Option.Value.0.
@@ -3000,11 +3045,24 @@ type ProductAddress struct {
 
 // ProductInput defines model for ProductInput.
 type ProductInput struct {
-	FromList *string `json:"from_list"`
-	Label    string  `json:"label"`
-	Name     string  `json:"name"`
-	Required bool    `json:"required"`
-	Type     string  `json:"type"`
+	Choices      *[]ProductInput_Choices_Item `json:"choices"`
+	FilledByList *string                      `json:"filled_by_list"`
+	FromList     *string                      `json:"from_list"`
+	Label        string                       `json:"label"`
+	Name         string                       `json:"name"`
+	Required     bool                         `json:"required"`
+	Type         string                       `json:"type"`
+}
+
+// ProductInputChoices0 defines model for ProductInput.Choices.0.
+type ProductInputChoices0 = string
+
+// ProductInputChoices1 defines model for ProductInput.Choices.1.
+type ProductInputChoices1 = int
+
+// ProductInput_Choices_Item defines model for ProductInput.choices.Item.
+type ProductInput_Choices_Item struct {
+	union json.RawMessage
 }
 
 // ProductUsage defines model for ProductUsage.
@@ -3713,6 +3771,68 @@ func (t *NeedsChoice_Candidates) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsOptionFields0 returns the union data inside the Option_Fields_AdditionalProperties as a OptionFields0
+func (t Option_Fields_AdditionalProperties) AsOptionFields0() (OptionFields0, error) {
+	var body OptionFields0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOptionFields0 overwrites any union data inside the Option_Fields_AdditionalProperties as the provided OptionFields0
+func (t *Option_Fields_AdditionalProperties) FromOptionFields0(v OptionFields0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOptionFields0 performs a merge with any union data inside the Option_Fields_AdditionalProperties, using the provided OptionFields0
+func (t *Option_Fields_AdditionalProperties) MergeOptionFields0(v OptionFields0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOptionFields1 returns the union data inside the Option_Fields_AdditionalProperties as a OptionFields1
+func (t Option_Fields_AdditionalProperties) AsOptionFields1() (OptionFields1, error) {
+	var body OptionFields1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOptionFields1 overwrites any union data inside the Option_Fields_AdditionalProperties as the provided OptionFields1
+func (t *Option_Fields_AdditionalProperties) FromOptionFields1(v OptionFields1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOptionFields1 performs a merge with any union data inside the Option_Fields_AdditionalProperties, using the provided OptionFields1
+func (t *Option_Fields_AdditionalProperties) MergeOptionFields1(v OptionFields1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Option_Fields_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Option_Fields_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsOptionValue0 returns the union data inside the Option_Value as a OptionValue0
 func (t Option_Value) AsOptionValue0() (OptionValue0, error) {
 	var body OptionValue0
@@ -3771,6 +3891,68 @@ func (t Option_Value) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Option_Value) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsProductInputChoices0 returns the union data inside the ProductInput_Choices_Item as a ProductInputChoices0
+func (t ProductInput_Choices_Item) AsProductInputChoices0() (ProductInputChoices0, error) {
+	var body ProductInputChoices0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProductInputChoices0 overwrites any union data inside the ProductInput_Choices_Item as the provided ProductInputChoices0
+func (t *ProductInput_Choices_Item) FromProductInputChoices0(v ProductInputChoices0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeProductInputChoices0 performs a merge with any union data inside the ProductInput_Choices_Item, using the provided ProductInputChoices0
+func (t *ProductInput_Choices_Item) MergeProductInputChoices0(v ProductInputChoices0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsProductInputChoices1 returns the union data inside the ProductInput_Choices_Item as a ProductInputChoices1
+func (t ProductInput_Choices_Item) AsProductInputChoices1() (ProductInputChoices1, error) {
+	var body ProductInputChoices1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProductInputChoices1 overwrites any union data inside the ProductInput_Choices_Item as the provided ProductInputChoices1
+func (t *ProductInput_Choices_Item) FromProductInputChoices1(v ProductInputChoices1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeProductInputChoices1 performs a merge with any union data inside the ProductInput_Choices_Item, using the provided ProductInputChoices1
+func (t *ProductInput_Choices_Item) MergeProductInputChoices1(v ProductInputChoices1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ProductInput_Choices_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ProductInput_Choices_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

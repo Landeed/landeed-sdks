@@ -1,6 +1,6 @@
 # Landeed TypeScript SDK
 
-The official TypeScript and JavaScript client for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+The official TypeScript and JavaScript client for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 ```bash
@@ -55,14 +55,14 @@ Every endpoint is a function named after its operation (`listProducts`, `createD
 `listProducts` and the other catalogue calls need no key: they never send an `Authorization` header,
 whether or not the client has one. Every other call sends `Authorization: Bearer <auth>`.
 
-`client` is a shared, module-level client pointed at `https://api.landeed.com/developer`. To use more
+`client` is a shared, module-level client pointed at `https://api.landeed.com/api/v1/developer`. To use more
 than one key, or another base URL, create a client per key and pass it to each call:
 
 ```ts
 import { createClient } from '@landeed/sdk/client';
 import { getWallet } from '@landeed/sdk';
 
-const landeed = createClient({ baseUrl: 'https://api.landeed.com/developer', auth: 'YOUR_API_KEY' });
+const landeed = createClient({ baseUrl: 'https://api.landeed.com/api/v1/developer', auth: 'YOUR_API_KEY' });
 const { data: wallet } = await getWallet({ client: landeed });
 ```
 

@@ -25,6 +25,10 @@ module Landeed
 
     attr_accessor :from_list
 
+    attr_accessor :filled_by_list
+
+    attr_accessor :choices
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -32,7 +36,9 @@ module Landeed
         :'label' => :'label',
         :'required' => :'required',
         :'type' => :'type',
-        :'from_list' => :'from_list'
+        :'from_list' => :'from_list',
+        :'filled_by_list' => :'filled_by_list',
+        :'choices' => :'choices'
       }
     end
 
@@ -53,14 +59,18 @@ module Landeed
         :'label' => :'String',
         :'required' => :'Boolean',
         :'type' => :'String',
-        :'from_list' => :'String'
+        :'from_list' => :'String',
+        :'filled_by_list' => :'String',
+        :'choices' => :'Array<OptionFieldsValue>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'from_list'
+        :'from_list',
+        :'filled_by_list',
+        :'choices'
       ])
     end
 
@@ -118,6 +128,20 @@ module Landeed
         self.from_list = attributes[:'from_list']
       else
         self.from_list = nil
+      end
+
+      if attributes.key?(:'filled_by_list')
+        self.filled_by_list = attributes[:'filled_by_list']
+      else
+        self.filled_by_list = nil
+      end
+
+      if attributes.key?(:'choices')
+        if (value = attributes[:'choices']).is_a?(Array)
+          self.choices = value
+        end
+      else
+        self.choices = nil
       end
     end
 
@@ -205,7 +229,9 @@ module Landeed
           label == o.label &&
           required == o.required &&
           type == o.type &&
-          from_list == o.from_list
+          from_list == o.from_list &&
+          filled_by_list == o.filled_by_list &&
+          choices == o.choices
     end
 
     # @see the `==` method
@@ -217,7 +243,7 @@ module Landeed
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, label, required, type, from_list].hash
+      [name, label, required, type, from_list, filled_by_list, choices].hash
     end
 
     # Builds the object from hash

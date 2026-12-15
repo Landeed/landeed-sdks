@@ -9,7 +9,7 @@ pub use reqwest;
 use std::time::Duration;
 
 /// The production API's base URL.
-pub const BASE_URL: &str = "https://api.landeed.com/developer";
+pub const BASE_URL: &str = "https://api.landeed.com/api/v1/developer";
 
 /// Why [`Client::with_token`] could not build a client.
 #[derive(Debug)]

@@ -12,6 +12,22 @@ namespace Landeed.Models
     public partial class ProductInput : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The choices property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Choices { get; set; }
+#nullable restore
+#else
+        public List<string> Choices { get; set; }
+#endif
+        /// <summary>The filled_by_list property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FilledByList { get; set; }
+#nullable restore
+#else
+        public string FilledByList { get; set; }
+#endif
         /// <summary>The from_list property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +80,8 @@ namespace Landeed.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "choices", n => { Choices = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "filled_by_list", n => { FilledByList = n.GetStringValue(); } },
                 { "from_list", n => { FromList = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -78,6 +96,8 @@ namespace Landeed.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("choices", Choices);
+            writer.WriteStringValue("filled_by_list", FilledByList);
             writer.WriteStringValue("from_list", FromList);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("name", Name);

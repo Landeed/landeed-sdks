@@ -15,7 +15,7 @@ permissions:
   pull-requests: write
 
 env:
-  SCHEMA_URL: https://api.landeed.com/developer/openapi.json
+  SCHEMA_URL: https://api.landeed.com/api/v1/developer/openapi.json
   BRANCH: bot/regenerate
 
 jobs:
@@ -39,8 +39,7 @@ jobs:
       - name: Fetch the live schema
         run: |
           cp openapi.json /tmp/previous-openapi.json
-          curl -fsSL "$SCHEMA_URL" -o /tmp/live-openapi.json
-          python3 -m json.tool --indent 2 /tmp/live-openapi.json > openapi.json
+          python3 scripts/fetch_schema.py "$SCHEMA_URL" openapi.json
       - name: Bump VERSION
         id: bump
         run: |

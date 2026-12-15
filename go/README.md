@@ -1,6 +1,6 @@
 # Landeed Go SDK
 
-The official Go client for the [Landeed Developer API](https://api.landeed.com/developer/docs):
+The official Go client for the [Landeed Developer API](https://web.landeed.com/developers/docs):
 order Indian land records, encumbrance certificates and property documents from code.
 
 ```bash
@@ -90,7 +90,7 @@ Optional and nullable fields are pointers.
 - **catalogue** endpoints (products, address lists, pricing) need neither: `landeed.New("")`
   sends no `Authorization` header.
 
-`New` uses `https://api.landeed.com/developer` and accepts the generated options after its own:
+`New` uses `https://api.landeed.com/api/v1/developer` and accepts the generated options after its own:
 `landeed.WithBaseURL(url)` for another address, `landeed.WithHTTPClient(c)` for your own
 `*http.Client` (timeouts, proxies, retries), and `landeed.WithRequestEditorFn(fn)` to change every
 request. `landeed.NewClientWithResponses(server, opts...)` is the generated constructor, with no

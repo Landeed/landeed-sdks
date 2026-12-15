@@ -6,7 +6,7 @@
 
   <groupId>com.landeed</groupId>
   <artifactId>landeed-java</artifactId>
-  <version>1.0.0-alpha.1</version>
+  <version>1.0.0-alpha.2</version>
   <packaging>jar</packaging>
 
   <name>Landeed Java SDK</name>
